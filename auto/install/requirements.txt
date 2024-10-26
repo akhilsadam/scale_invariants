@@ -1,4 +1,7 @@
-git
+gitpython
+logging
+pyyaml
+
 h5py
 torch
 numpy
