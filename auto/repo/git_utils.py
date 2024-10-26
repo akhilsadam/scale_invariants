@@ -66,7 +66,7 @@ def save_version(f, version, version_data):
     with open(f,'w') as file:
         yaml.dump(version_data, file)
                
-def tag_run(repo):
+def tag_and_version(repo):
     if local_run not in repo.branches:
         repo.create_head(local_run)
     repo.git.checkout(local_run)
