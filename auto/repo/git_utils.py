@@ -48,8 +48,10 @@ def source_modified(repo):
     # check if local_dev is ahead of local_run
     if local_run not in repo.branches:
         return True
-    diff = repo.git.diff(local_run, local_dev)
-    print(diff)
+    commit1 = repo.heads[local_dev].commit
+    commit2 = repo.heads[local_run].commit
+
+    return commit1 == commit2
     
     
 def load_version(f):
@@ -72,8 +74,6 @@ def tag_and_version(repo):
         repo.create_head(local_run)
     repo.git.checkout(local_run)
     sm = source_modified(repo)
-    repo.git.checkout(local_dev)
-    exit()
     
     version, version_data, v_edited = load_version(version_file)
         
