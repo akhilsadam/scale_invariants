@@ -51,7 +51,7 @@ def source_modified(repo):
     commit1 = repo.heads[local_dev].commit
     commit2 = repo.heads[local_run].commit
 
-    return commit1 == commit2
+    return commit1 != commit2
     
     
 def load_version(f):
@@ -73,7 +73,6 @@ def tag_and_version(repo):
     if local_run not in repo.branches:
         repo.create_head(local_run)
     sm = source_modified(repo)
-    print(sm)
     
     version, version_data, v_edited = load_version(version_file)
         
