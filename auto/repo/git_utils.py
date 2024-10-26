@@ -23,7 +23,8 @@ def repo(repo_path):
         if repo.is_dirty():
             logger.warning(f"Repository is dirty. Committing changes.")
             repo.git.add(all=True)
-            repo.git.commit(message=f'[auto] {input("MSG: ")}')
+            msg = input("MSG: ")
+            repo.git.commit(message=f'[auto] {msg}')
         return repo
     except (git.exc.InvalidGitRepositoryError):
         repo = git.Repo.init(None)
@@ -48,7 +49,7 @@ def source_modified(repo):
     if local_run not in repo.branches:
         return True
     diff = repo.git.diff(local_run, local_dev)
-    print(diff, diff.__dict__)
+    print(diff)
     
     
 def load_version(f):
@@ -71,6 +72,7 @@ def tag_and_version(repo):
         repo.create_head(local_run)
     repo.git.checkout(local_run)
     sm = source_modified(repo)
+    repo.git.checkout(local_dev)
     exit()
     
     version, version_data, v_edited = load_version(version_file)
