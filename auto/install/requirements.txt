@@ -1,0 +1,6 @@
+git
+h5py
+torch
+numpy
+matplotlib
+jpcm
