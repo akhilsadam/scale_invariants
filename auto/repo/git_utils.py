@@ -83,6 +83,7 @@ def tag_and_version(repo):
         version_data['z_auto_version'] = version
         save_version(version_file, version, version_data)
         
+        
         repo.git.checkout(local_run)
         repo.git.merge(local_dev)
         tag = '.'.join([str(v) for v in version])
