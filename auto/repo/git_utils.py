@@ -73,6 +73,7 @@ def tag_and_version(repo):
     if local_run not in repo.branches:
         repo.create_head(local_run)
     sm = source_modified(repo)
+    print(sm)
     
     version, version_data, v_edited = load_version(version_file)
         
@@ -82,7 +83,6 @@ def tag_and_version(repo):
         version_data['version'] = version
         version_data['z_auto_version'] = version
         save_version(version_file, version, version_data)
-        
         
         repo.git.checkout(local_run)
         repo.git.merge(local_dev)
