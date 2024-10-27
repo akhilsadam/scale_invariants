@@ -4,10 +4,7 @@ import yaml
 import logging
 logger = logging.getLogger('GIT')
 
-    
 ## TODO need to figure out auto-push when SSH keys are not active... (both normally and in container)
-
-
 
 git_enabled = not os.environ.get('IS_CONTAINER', False)
 whoami = os.environ.get('USER', 'guest')
@@ -50,9 +47,7 @@ def source_modified(repo):
         return True
     commit1 = repo.heads[local_dev].commit
     commit2 = repo.heads[local_run].commit
-
     return commit1 != commit2
-    
     
 def load_version(f):
     version_data = yaml.load(open(f).read(), Loader=yaml.FullLoader)
@@ -67,10 +62,11 @@ def save_version(f, version, version_data):
 def tag_and_version(repo):
     if local_run not in repo.branches:
         repo.create_head(local_run)
+        
     sm = source_modified(repo)
+    
     try:
         version, version_data = load_version(version_file)
-            
         if sm:
             version[2] += 1
             version_data['version'] = version
