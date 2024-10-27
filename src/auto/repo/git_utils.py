@@ -11,7 +11,7 @@ whoami = os.environ.get('USER', 'guest')
 
 local_dev = f'{whoami}-auto-dev'
 local_run = f'{whoami}-auto-run'
-version_file = 'auto/repo/version.yml'
+version_file = 'repo/version.yml'
 repo_path = '.'
 
 def repo(strict=True):
