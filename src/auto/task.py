@@ -25,11 +25,10 @@ fileHandler.setFormatter(logFormatter)
 logger.addHandler(fileHandler)
     
 hostname = os.uname()[1]
-print(os.getcwd())
 logger.info(f'hostname: {hostname}')
 if hostname is not cluster_name or no_compute:
     logger.info('Starting local task...')
-    os.system('source auto/init/sg_engine.sh')
+    os.system('source src/auto/init/sg_engine.sh')
 elif strict_version_checks:
     logger.info('Strict version checks enabled. Starting cluster task...')
-    os.system(f'qsub -l gpu={ngpu} auto/init/sg_engine.sh')
+    os.system(f'qsub -l gpu={ngpu} src/auto/init/sg_engine.sh')
