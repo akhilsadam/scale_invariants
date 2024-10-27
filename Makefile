@@ -22,7 +22,7 @@ run: # env reinstall serves as audit (since cluster is air-gapped)
 	source ${init}/conda_up.sh
 	source ${init}/venv_up.sh
 	uv pip install -r ${install}/requirements.txt
-	python3 src/input/load.py
+	python3 src/__init__.py
 	- deactivate
 	- conda deactivate
 
