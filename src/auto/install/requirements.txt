@@ -4,6 +4,8 @@ pyyaml
 
 h5py
 torch
+lightning
+wandb
 numpy
 matplotlib
 jpcm

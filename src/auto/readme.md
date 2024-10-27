@@ -7,8 +7,12 @@ initialization [`init`]
 - runs python
 
 repository management [`repo`]
-- automates git tagging
+- automates git tagging and versioning
 - creates Singularity def file & images
+
+scheduler [`sched`]
+- task automation
+- handles job submission and matrix jobs
 
 installation requirements [`install`]
 - `requirements.txt`
