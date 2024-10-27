@@ -1,1 +1,5 @@
-version: [0,0,3]
+version: &id001
+- 0
+- 0
+- 4
+z_auto_version: *id001
