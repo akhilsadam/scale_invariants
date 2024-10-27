@@ -4,7 +4,7 @@ from settings import *
 import logging
 logger = logging.getLogger('RUN')
 
-strict = False # TODO move to external config
+strict = True # TODO move to external config
 
 if strict:
     repo = gl.repo(os.getcwd())
