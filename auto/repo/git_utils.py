@@ -57,11 +57,7 @@ def source_modified(repo):
 def load_version(f):
     version_data = yaml.load(open(f).read(), Loader=yaml.FullLoader)
     version = version_data.get('version','0.0.0')
-    hversion = version_data.get('z_auto_version',None)
-    
-    if version == hversion:
-        return version, version_data, False
-    return version, version_data, True
+    return version, version_data
 
 def save_version(f, version, version_data):
     version_data['version'] = version
@@ -74,13 +70,11 @@ def tag_and_version(repo):
         repo.create_head(local_run)
     sm = source_modified(repo)
     
-    version, version_data, v_edited = load_version(version_file)
+    version, version_data = load_version(version_file)
         
     if sm:
-        if not v_edited:
-            version[2] += 1
+        version[2] += 1
         version_data['version'] = version
-        version_data['z_auto_version'] = version
         save_version(version_file, version, version_data)
         repo.git.add(version_file)
         repo.git.commit(message=f'[auto] version update')
