@@ -61,7 +61,6 @@ def load_version(f):
 
 def save_version(f, version, version_data):
     version_data['version'] = version
-    version_data['z_auto_version'] = version
     with open(f,'w') as file:
         yaml.dump(version_data, file)
                
