@@ -11,7 +11,7 @@ whoami = os.environ.get('USER', 'guest')
 
 local_dev = f'{whoami}-auto-dev'
 local_run = f'{whoami}-auto-run'
-version_file = 'version.yml'
+version_file = 'src/auto/repo/version.yml'
 repo_path = '.'
 
 def repo(strict=True):
@@ -53,7 +53,6 @@ def source_modified(repo):
     return commit1 != commit2 or repo.is_dirty()
     
 def load_version(f):
-    print(os.getcwd())
     version_data = yaml.load(open(f).read(), Loader=yaml.FullLoader)
     return version_data
 
