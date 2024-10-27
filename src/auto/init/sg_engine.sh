@@ -8,5 +8,5 @@
 #$ -q ibgpu.q
 
 date
-make run
+make -B run
 date
