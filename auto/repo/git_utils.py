@@ -68,21 +68,24 @@ def tag_and_version(repo):
     if local_run not in repo.branches:
         repo.create_head(local_run)
     sm = source_modified(repo)
-    
-    version, version_data = load_version(version_file)
-        
-    if sm:
-        version[2] += 1
-        version_data['version'] = version
-        save_version(version_file, version, version_data)
-        repo.git.add(version_file)
-        repo.git.commit(message=f'[auto] version update')
-        repo.git.checkout(local_run)
-        repo.git.merge(local_dev)
-        tag = '.'.join([str(v) for v in version])
-        repo.create_tag(tag)
-        repo.git.checkout(local_dev)
-        
+    try:
+        version, version_data = load_version(version_file)
+            
+        if sm:
+            version[2] += 1
+            version_data['version'] = version
+            save_version(version_file, version, version_data)
+            repo.git.add(version_file)
+            repo.git.commit(message=f'[auto] version update')
+            repo.git.checkout(local_run)
+            repo.git.merge(local_dev)
+            tag = '.'.join([str(v) for v in version])
+            repo.create_tag(tag)
+            repo.git.checkout(local_dev)
+    except Exception as e:
+        logger.error(f"Error in versioning: {e}")
+        repo.git.checkout(local_dev) 
+         
     return version_data, sm
 
 # parameters.z_tstat = time_stat(Weierstrass)
