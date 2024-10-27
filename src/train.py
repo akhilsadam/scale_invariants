@@ -25,7 +25,7 @@ callbacks = [
     ),
 ]
 trainer = Trainer(
-    max_steps=parameters.it, gpus=ngpu, logger=wandb_logger, strategy="ddp", callbacks=callbacks
+    max_steps=parameters.it, accelerator="gpu", devices=ngpu, logger=wandb_logger, strategy="ddp", callbacks=callbacks
 )
 wandb_logger.experiment.config.update(parameters.__dict__)
 loaders = _loaders(data, batch_size=parameters.batch_size)

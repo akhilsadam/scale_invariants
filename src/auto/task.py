@@ -27,7 +27,7 @@ logger.addHandler(fileHandler)
 hostname = os.uname()[1]
 logger.info(f'hostname: {hostname}')
 print(cluster_name, no_compute)
-if hostname is not cluster_name or no_compute:
+if no_compute or (hostname is not cluster_name):
     logger.info('Starting local task...')
     os.system('source src/auto/init/sg_engine.sh')
 elif strict_version_checks:
