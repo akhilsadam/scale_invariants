@@ -53,6 +53,7 @@ def source_modified(repo):
     return commit1 != commit2 or repo.is_dirty()
     
 def load_version(f):
+    print(os.getcwd())
     version_data = yaml.load(open(f).read(), Loader=yaml.FullLoader)
     return version_data
 
