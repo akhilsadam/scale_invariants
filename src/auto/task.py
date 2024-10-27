@@ -25,6 +25,7 @@ fileHandler.setFormatter(logFormatter)
 logger.addHandler(fileHandler)
     
 hostname = os.uname()[1]
+print(os.getcwd())
 logger.info(f'hostname: {hostname}')
 if hostname is not cluster_name or no_compute:
     logger.info('Starting local task...')
