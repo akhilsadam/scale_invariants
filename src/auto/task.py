@@ -18,7 +18,7 @@ from param.default_task_config import *
 repo = gl.repo(strict=strict_version_checks)
 version_data, source_modified_flag = gl.tag_and_version(repo, tag=strict_version_checks)
 save_path = gl.get_save_path(version_data, source_modified_flag, task_name, base_save_path)
-gl.save_env(version_data, save_path)
+gl.save_env(save_path)
 
 fileHandler = logging.FileHandler(f"{save_path}/version.log")
 fileHandler.setFormatter(logFormatter)

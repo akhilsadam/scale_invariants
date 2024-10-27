@@ -97,10 +97,11 @@ def get_save_path(version_data, sm, task_name, base_save_path):
     os.makedirs(sp, exist_ok=True)
     return sp
 
-def save_env(version_data, sp):
+def save_env(sp):
+    parts = sp.split('_')
     env = {
-        'version': version_data['version'],
-        'task': version_data['task'],
+        'version': parts[0],
+        'task': parts[1],
         'save_path': sp
     }
     os.environ.update(env)
