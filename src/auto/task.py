@@ -15,6 +15,8 @@ logger = rootLogger
 from param.default_config import *
 from param.default_task_config import *
 
+from services.service_tmux import start
+
 repo = gl.repo(strict=strict_version_checks)
 version_data, source_modified_flag = gl.tag_and_version(repo, tag=strict_version_checks)
 save_path = gl.get_save_path(version_data, source_modified_flag, task_name, base_save_path)
@@ -32,4 +34,10 @@ if no_compute or (hostname != cluster_name):
     os.system('source src/auto/init/sg_engine.sh')
 elif strict_version_checks:
     logger.info('Strict version checks enabled. Starting cluster task...')
-    os.system(f'qsub -l gpu={ngpu} src/auto/init/sg_engine.sh')
+    
+    os.environ["WANDB_MODE"] = "offline" # disable wandb sync  
+
+    # os.system(f'qsub -l gpu={ngpu} src/auto/init/sg_engine.sh')
+    logger.info('Starting services...')
+    start()
+    
