@@ -29,4 +29,4 @@ trainer = Trainer(
 )
 wandb_logger.experiment.config.update(parameters.__dict__)
 loaders = _loaders(data, batch_size=parameters.batch_size)
-trainer.fit(model, train_loader=loaders[0], val_loader=loaders[1])
+trainer.fit(model, loaders[0], loaders[1])
