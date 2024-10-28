@@ -1,7 +1,7 @@
 import os
 import time
 
-from src.auto.services.wandb_sync import sync_wandb
+from wandb_sync import sync_wandb
     
 def loop(t=2):
     running = True
