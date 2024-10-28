@@ -3,3 +3,4 @@
 **.h5
 run/
 wandb/
+sg_engine.sh.o*
