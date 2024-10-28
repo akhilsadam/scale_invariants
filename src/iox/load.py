@@ -12,9 +12,9 @@ def load_h5(filepath, **kwargs):
     return loader
     
 def loaders(folder, **kwargs):
-    train = load_h5(f'{folder}/train.h5', **kwargs, shuffle=True)
-    valid = load_h5(f'{folder}/valid.h5', **kwargs, shuffle=False)
-    test = load_h5(f'{folder}/test.h5', **kwargs, shuffle=False)
+    train = load_h5(f'{folder}train.h5', **kwargs, shuffle=True)
+    valid = load_h5(f'{folder}valid.h5', **kwargs, shuffle=False)
+    test = load_h5(f'{folder}test.h5', **kwargs, shuffle=False)
     return train, valid, test
     
 if __name__ == '__main__':

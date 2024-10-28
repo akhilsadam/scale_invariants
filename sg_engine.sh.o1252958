@@ -1,4 +1,4 @@
-Mon Oct 28 00:36:56 EDT 2024
+Mon Oct 28 00:45:41 EDT 2024
 make[1]: Entering directory `/home/a1744874/scale_invariants'
 source src/auto/init/conda_up.sh
 source src/auto/init/venv_up.sh
@@ -9,13 +9,13 @@ conda deactivate
 ibgpu-compute-0-0.local
 software environment already exists
 Python 3.10.9
-Audited 10 packages in 39ms
+Audited 10 packages in 36ms
 Seed set to 1
 GPU available: True (cuda), used: True
 TPU available: False, using: 0 TPU cores
 HPU available: False, using: 0 HPUs
 wandb: Using wandb-core as the SDK backend. Please refer to https://wandb.me/wandb-core for more information.
-wandb: WARNING `resume` will be ignored since W&B syncing is set to `offline`. Starting a new run with run id s5hkb2vc.
+wandb: WARNING `resume` will be ignored since W&B syncing is set to `offline`. Starting a new run with run id p3zqs6cm.
 wandb: Tracking run with wandb version 0.18.5
 wandb: W&B syncing is set to `offline` in this directory.  
 wandb: Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
@@ -23,7 +23,7 @@ Traceback (most recent call last):
   File "/home/a1744874/scale_invariants/src/train.py", line 31, in <module>
     loaders = _loaders(data, batch_size=parameters.batch_size)
   File "/home/a1744874/scale_invariants/src/iox/load.py", line 16, in loaders
-    valid = load_h5(f'{folder}/valid.h5', **kwargs, shuffle=False)
+    valid = load_h5(f'{folder}valid.h5', **kwargs, shuffle=False)
   File "/home/a1744874/scale_invariants/src/iox/load.py", line 9, in load_h5
     with h5py.File(filepath, 'r') as file:
   File "/home/a1744874/scale_invariants/.venv/lib/python3.10/site-packages/h5py/_hl/files.py", line 561, in __init__
@@ -33,9 +33,9 @@ Traceback (most recent call last):
   File "h5py/_objects.pyx", line 54, in h5py._objects.with_phil.wrapper
   File "h5py/_objects.pyx", line 55, in h5py._objects.with_phil.wrapper
   File "h5py/h5f.pyx", line 102, in h5py.h5f.open
-FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'data/MassBay//valid.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)
+FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'data/MassBay/valid.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)
 [1;34mwandb[0m:
 [1;34mwandb[0m: You can sync this run to the cloud by running:
-[1;34mwandb[0m: [1mwandb sync ./wandb/offline-run-20241028_003705-s5hkb2vc[0m
+[1;34mwandb[0m: [1mwandb sync ./wandb/offline-run-20241028_004550-p3zqs6cm[0m
 make[1]: Leaving directory `/home/a1744874/scale_invariants'
-Mon Oct 28 00:37:08 EDT 2024
+Mon Oct 28 00:45:51 EDT 2024
