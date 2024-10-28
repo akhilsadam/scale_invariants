@@ -13,9 +13,9 @@ def load_h5(filepath, **kwargs):
     
 def loaders(folder, **kwargs):
     train = load_h5(f'{folder}train.h5', **kwargs, shuffle=True)
-    valid = load_h5(f'{folder}valid.h5', **kwargs, shuffle=False)
     test = load_h5(f'{folder}test.h5', **kwargs, shuffle=False)
-    return train, valid, test
+    infer = load_h5(f'{folder}infer.h5', **kwargs, shuffle=False)
+    return train, test, infer
     
 if __name__ == '__main__':
     data = load_h5('data/MassBay/infer.h5')

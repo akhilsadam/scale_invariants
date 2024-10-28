@@ -71,8 +71,10 @@ def tag_and_version(repo, tag=True):
         version = version_data['version']
         version[2] += 1
         version_data['version'] = version
+        version_data['task'] = 0
     # update task number
-    version_data['task'] += 1
+    else:
+        version_data['task'] += 1
     save_version(version_file, version_data)
 
     if tag:
