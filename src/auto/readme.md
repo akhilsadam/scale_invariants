@@ -18,7 +18,7 @@ installation requirements [`install`]
 - `requirements.txt`
 
 Complete feature installs require one set of the following:
-- `>=Python3.10, git, singularity`
+- `>=Python3.10, git, singularity, tmux`
 - recent `conda`
 
 Alternatively, generated images can be used with just `singularity`.
