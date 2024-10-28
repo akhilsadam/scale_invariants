@@ -15,8 +15,6 @@ logger = rootLogger
 from param.default_config import *
 from param.default_task_config import *
 
-from services.service_tmux import start
-
 repo = gl.repo(strict=strict_version_checks)
 version_data, source_modified_flag = gl.tag_and_version(repo, tag=strict_version_checks)
 save_path = gl.get_save_path(version_data, source_modified_flag, task_name, base_save_path)
@@ -39,5 +37,5 @@ elif strict_version_checks:
 
     # os.system(f'qsub -l gpu={ngpu} src/auto/init/sg_engine.sh')
     logger.info('Starting services...')
-    start()
+    os.system(f"tmux new -A -d -s {project_name}-services 'python3 src/auto/services/service_tmux.py'")  
     
