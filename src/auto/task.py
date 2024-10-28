@@ -35,7 +35,7 @@ elif strict_version_checks:
     
     os.environ["WANDB_MODE"] = "offline" # disable wandb sync  
 
-    # os.system(f'qsub -l gpu={ngpu} src/auto/init/sg_engine.sh')
+    os.system(f'qsub -l gpu={ngpu} src/auto/init/sg_engine.sh')
     logger.info('Starting services...')
     os.system(f"tmux new -A -d -s {project_name}-services 'python3 src/auto/services/service_tmux.py; $SHELL'")  
     
