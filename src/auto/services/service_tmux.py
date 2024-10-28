@@ -11,3 +11,6 @@ def loop(t=2):
         print(running)
         running = True
         time.sleep(t)
+        
+if __name__ == "__main__":
+    loop()
