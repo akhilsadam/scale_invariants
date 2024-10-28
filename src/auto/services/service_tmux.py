@@ -8,8 +8,7 @@ def loop(t=2):
     while running:
         sync_wandb()
         running = len(os.environ.get("qstat", "")) > 0
-        print(running)
-        running = True
+        print(os.environ.get("qstat", ""))
         time.sleep(t)
         
 if __name__ == "__main__":
