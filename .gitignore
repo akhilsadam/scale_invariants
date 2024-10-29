@@ -4,3 +4,5 @@
 run/
 wandb/
 sg_engine.sh.o*
+.venv/
+.conda/

@@ -6,7 +6,7 @@ if [[ $HOSTNAME == mseas.mit.edu ]] || [[ $HOSTNAME == ibgpu-compute-0-0.local ]
 then {
     if conda info --envs | grep -q sw
     then echo 'software environment already exists'
-    else conda create --name sw python=3.10 git tmux conda-forge::singularity
+    else conda create --prefix .conda --name sw python=3.10 git tmux conda-forge::singularity
     fi
     conda activate sw && python3 --version
 }
