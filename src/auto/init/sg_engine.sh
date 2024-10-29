@@ -6,7 +6,7 @@
 #$ -w e
 #$ -S /bin/bash
 #$ -l h_core=0
-#$ -P scale_invariants
+#$ -N scale_invariants
 #$ -q ibgpu.q
 
 date
