@@ -3,7 +3,7 @@
 **.h5
 run/
 wandb/
-sg_engine.sh.o*
+scale_invariants.o*
 .venv/
-.conda/
+.vscode/
 sw/

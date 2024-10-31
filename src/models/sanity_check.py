@@ -16,10 +16,10 @@ class Parameters(DefaultParameters): # default parameters for the model
         self.crit = nn.MSELoss()
         
 class SanityCheck(LightningModule):
-    def __init__(self, parameters: DefaultParameters):
+    def __init__(self, param: DefaultParameters):
         """method used to define our model parameters"""
         super().__init__()
-        self.parameters = parameters
+        self.param = param
 
         self.weight = nn.Parameter(torch.randn(1)) # trainable parameter
         
@@ -31,7 +31,7 @@ class SanityCheck(LightningModule):
     def training_step(self, batch, batch_idx):
         x, y = batch
         y_hat = self(x)
-        loss = self.parameters.crit(y_hat, y)
+        loss = self.param.crit(y_hat, y)
         # Log loss and metric
         self.log("train_loss", loss)
         return loss
@@ -39,11 +39,11 @@ class SanityCheck(LightningModule):
     def validation_step(self, batch, batch_idx):
         x, y = batch
         y_hat = self(x)
-        loss = self.parameters.crit(y_hat, y)
+        loss = self.param.crit(y_hat, y)
         # Log loss and metric
         self.log("valid_loss", loss)
         return y_hat
 
     def configure_optimizers(self):
         """defines model optimizer"""
-        return Adam(self.parameters(), lr=self.parameters.lr)
+        return Adam(self.parameters(), lr=self.param.lr)
