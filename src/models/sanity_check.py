@@ -29,20 +29,20 @@ class SanityCheck(LightningModule):
         return x * self.weight
 
     def training_step(self, batch, batch_idx):
-        x, y = batch
-        y_hat = self(x)
-        loss = self.param.crit(y_hat, y)
+        x = batch
+        x_hat = self(x)
+        loss = self.param.crit(x_hat, x)
         # Log loss and metric
         self.log("train_loss", loss)
         return loss
 
     def validation_step(self, batch, batch_idx):
-        x, y = batch
-        y_hat = self(x)
-        loss = self.param.crit(y_hat, y)
+        x = batch
+        x_hat = self(x)
+        loss = self.param.crit(x_hat, x)
         # Log loss and metric
         self.log("valid_loss", loss)
-        return y_hat
+        return x_hat - x
 
     def configure_optimizers(self):
         """defines model optimizer"""
