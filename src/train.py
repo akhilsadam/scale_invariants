@@ -9,9 +9,9 @@ from auto.repo.git_utils import understand_env
 from auto.param.default_config import *
 
 from auto.param.default_task_config import * # add overrides
-from models.sanity_check import SanityCheck, Parameters # add model selection automation
+from models.simple_cnn import SimpleCNN, Parameters # add model selection automation
 parameters = Parameters() # add overrides
-model = SanityCheck(parameters)
+model = SimpleCNN(parameters)
 
 
 version, task, save_path = understand_env()

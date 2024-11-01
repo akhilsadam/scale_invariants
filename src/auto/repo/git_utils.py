@@ -92,9 +92,9 @@ def tag_and_version(repo, tag=True):
             repo.git.checkout(local_dev) 
     return version_data, sm
 
-def get_save_path(version_data, sm, task_name, base_save_path):
+def get_save_path(version_data, strict, task_name, base_save_path):
     vs = [str(v) for v in version_data['version']]
-    fname =  f'code_{".".join(vs)}{"a" if sm else ""}-task_{version_data["task"]}-{task_name}'
+    fname =  f'code_{".".join(vs)}{"" if strict else "a"}-task_{version_data["task"]}-{task_name}'
     sp = os.path.join(base_save_path, fname)
     logger.info(f'Save path: {sp}')
     os.makedirs(sp, exist_ok=True)

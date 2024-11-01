@@ -9,7 +9,6 @@ class Parameters(DefaultParameters): # default parameters for the model
     def __init__(self):
         super().__init__()
         self.train = False
-        self.q = 4 # number of layers
         self.lr = 0.025
         self.it = 4000
         self.batch_size = 12
