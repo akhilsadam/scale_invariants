@@ -27,8 +27,9 @@ callbacks = [
 trainer = Trainer(
     max_steps=parameters.it, accelerator="gpu", devices=ngpu, logger=wandb_logger, strategy="ddp", callbacks=callbacks
 )
-wandb_logger.experiment.config.update(parameters.__dict__)
+
 loaders, shapes = _loaders(data, batch_size=parameters.batch_size)
 parameters.set_shapes(shapes)
 model = Network(parameters)
+wandb_logger.experiment.config.update(parameters.__dict__)
 trainer.fit(model, loaders[0], loaders[1])

@@ -15,8 +15,6 @@ logger = rootLogger
 from param.default_config import *
 from param.default_task_config import *
 
-from templates.templates import sg_engine, Bash
-
 repo = gl.repo(strict=strict_version_checks)
 version_data, source_modified_flag = gl.tag_and_version(repo, tag=strict_version_checks)
 save_path = gl.get_save_path(version_data, strict_version_checks, task_name, base_save_path)
@@ -41,6 +39,11 @@ info = {
     'hostname': hostname
 }
 
+deploy_task(save_path)
+
+# inside task
+from templates.templates import sg_engine, Bash
+
 with Bash(sg_engine(**info)) as sg_engine_script:
 
     if no_compute or (hostname != cluster_name):
@@ -55,4 +58,6 @@ with Bash(sg_engine(**info)) as sg_engine_script:
         logger.info('Starting services...')
         os.system(f"tmux kill-session -t {project_name}-services")
         os.system(f"tmux new -A -d -s {project_name}-services 'python3 src/auto/services/service_tmux.py; $SHELL'")  
+    
+    logger.info('Task submitted.')
         
