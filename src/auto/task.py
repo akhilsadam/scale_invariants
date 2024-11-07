@@ -15,6 +15,8 @@ logger = rootLogger
 from param.default_config import *
 from param.default_task_config import *
 
+from templates.templates import sg_engine, Bash
+
 repo = gl.repo(strict=strict_version_checks)
 version_data, source_modified_flag = gl.tag_and_version(repo, tag=strict_version_checks)
 save_path = gl.get_save_path(version_data, strict_version_checks, task_name, base_save_path)
@@ -26,17 +28,31 @@ logger.addHandler(fileHandler)
     
 hostname = os.uname()[1]
 logger.info(f'hostname: {hostname}')
-print(cluster_name, no_compute)
-if no_compute or (hostname != cluster_name):
-    logger.info('Starting local task...')
-    os.system('source src/auto/init/sg_engine.sh')
-elif strict_version_checks:
-    logger.info('Strict version checks enabled. Starting cluster task...')
-    
-    os.environ["WANDB_MODE"] = "offline" # disable wandb sync  
+info = {
+    'project_name': project_name,
+    'ngpu': ngpu,
+    'cluster_name': cluster_name,
+    'no_compute': no_compute,
+    'save_path': save_path,
+    'source_modified_flag': source_modified_flag,
+    'version_data': version_data,
+    'task_name': task_name,
+    'strict_version_checks': strict_version_checks,
+    'hostname': hostname
+}
 
-    os.system(f'qsub -l gpu={ngpu} src/auto/init/sg_engine.sh')
-    logger.info('Starting services...')
-    os.system(f"tmux kill-session -t {project_name}-services")
-    os.system(f"tmux new -A -d -s {project_name}-services 'python3 src/auto/services/service_tmux.py; $SHELL'")  
-    
+with Bash(sg_engine(**info)) as sg_engine_script:
+
+    if no_compute or (hostname != cluster_name):
+        logger.info('Starting local task...')
+        os.system(f'source {sg_engine_script}')
+    else:
+        logger.info('Starting cluster task...')
+        
+        os.environ["WANDB_MODE"] = "offline" # disable wandb sync  
+
+        os.system(f'qsub {sg_engine_script}')
+        logger.info('Starting services...')
+        os.system(f"tmux kill-session -t {project_name}-services")
+        os.system(f"tmux new -A -d -s {project_name}-services 'python3 src/auto/services/service_tmux.py; $SHELL'")  
+        

@@ -6,10 +6,10 @@ from models.layers.CNN import CNN
 from models.layers.sum_compressor import Sum_Compressor
 
 class CNN_AE(nn.Module):
-    def __init__(self, in_channels, latent_channels, kernel_size, stride):
+    def __init__(self, in_channels, latent_channels, kernel_size):
         super(CNN_AE, self).__init__()
 
-        self.net = CNN(in_channels, latent_channels, kernel_size, stride)
+        self.net = CNN(in_channels, latent_channels, kernel_size)
         self.code = Sum_Compressor(latent_channels, latent_channels*2)
         
     def compressor(self, x):

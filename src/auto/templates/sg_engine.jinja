@@ -6,9 +6,11 @@
 #$ -w e
 #$ -S /bin/bash
 #$ -l h_core=0
+#$ -l gpu={{ngpu}}
 #$ -N scale_invariants
 #$ -q ibgpu.q
+#$ -o {{log_file}}
 
 date
 make -B run
-date
+date\

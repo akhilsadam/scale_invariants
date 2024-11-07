@@ -9,9 +9,9 @@ from auto.repo.git_utils import understand_env
 from auto.param.default_config import *
 
 from auto.param.default_task_config import * # add overrides
-from models.simple_cnn import SimpleCNN, Parameters # add model selection automation
+from models.simple_sum import SimpleSum as Network, Parameters # add model selection automation
 parameters = Parameters() # add overrides
-model = SimpleCNN(parameters)
+
 
 
 version, task, save_path = understand_env()
@@ -28,5 +28,7 @@ trainer = Trainer(
     max_steps=parameters.it, accelerator="gpu", devices=ngpu, logger=wandb_logger, strategy="ddp", callbacks=callbacks
 )
 wandb_logger.experiment.config.update(parameters.__dict__)
-loaders = _loaders(data, batch_size=parameters.batch_size)
+loaders, shapes = _loaders(data, batch_size=parameters.batch_size)
+parameters.set_shapes(shapes)
+model = Network(parameters)
 trainer.fit(model, loaders[0], loaders[1])

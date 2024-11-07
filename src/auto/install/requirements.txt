@@ -2,6 +2,7 @@
 gitpython
 logging
 pyyaml
+jinja2
 
 h5py
 torch
