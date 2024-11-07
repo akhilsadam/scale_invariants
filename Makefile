@@ -14,7 +14,7 @@ sgrun: # env configuration on login nodes first for automation (and since cluste
 	source ${init}/conda_up.sh
 	source ${init}/venv_up.sh
 	uv pip install -r ${install}/requirements.txt
-	python3 ${auto}/task.py
+	python3 ${auto}/deploy_action.py
 	- deactivate
 	- conda deactivate
 

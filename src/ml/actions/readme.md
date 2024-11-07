@@ -3,6 +3,7 @@
 An action is composed of several tasks, each of which can have multiple runs.
 Actions are serial in tasks.
 Tasks are parallel in runs.
+Actions have a single codebase that is not mutated during runs.
 
 User-submitted asks that can be performed on the data (not equivalent to jobs). Includes:
 

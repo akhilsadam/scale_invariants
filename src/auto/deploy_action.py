@@ -32,20 +32,48 @@ info = {
     'cluster_name': cluster_name,
     'no_compute': no_compute,
     'save_path': save_path,
+    'code_path': os.path.join(save_path,'code'),
+    'scripts_path': os.path.join(save_path,'scripts'),
     'source_modified_flag': source_modified_flag,
     'version_data': version_data,
-    'task_name': task_name,
+    'action_name': task_name,
     'strict_version_checks': strict_version_checks,
     'hostname': hostname
 }
+os.makedirs(info['code_path'], exist_ok=True)
+os.makedirs(info['scripts_path'], exist_ok=True)
 
-deploy_task(save_path)
 
-# inside task
-from templates.templates import sg_engine, Bash
+# set up all runs for this task # TODO
 
-with Bash(sg_engine(**info)) as sg_engine_script:
+task_info = info.copy()
+task_info['task_name'] = task_name
+task_info['task_path'] = os.path.join(save_path, task_name)
 
+
+# copy all code to task folder
+os.system(f'cp -r src/ml/* {task_info["code_path"]}')
+
+# deploy_task(save_path)
+
+# now start each run
+run_id = 0 # hardcode for now
+run = os.path.join(task_info['code_path'],'actions/runners/train.py')
+
+run_info = task_info.copy()
+task_path = run_info['task_path']
+run_info['save_path'] = os.path.join(task_path, str(run_id))
+os.makedirs(run_info['save_path'], exist_ok=True)
+
+sg_engine_script = os.path.join(run_info['scripts_path'], f'sg_engine_{run_id}.sh')
+
+# from deploy_runner import deploy_runner
+
+# deploy_runner(run, **run_info)
+
+from templates.templates import sg_engine, Bash, single_run
+
+with Bash(sg_engine_script, sg_engine(**run_info, run_commands=single_run(run), log_file=f'{run_info["save_path"]}/log.txt')):
     if no_compute or (hostname != cluster_name):
         logger.info('Starting local task...')
         os.system(f'source {sg_engine_script}')

@@ -5,7 +5,7 @@ from lightning.pytorch import LightningModule
 
 from models.blocks.Sum_AE import Sum_AE
 
-from auto.param.parameter import DefaultParameters
+from param.parameter import DefaultParameters
 
 class Parameters(DefaultParameters): # default parameters for the model
     def __init__(self):

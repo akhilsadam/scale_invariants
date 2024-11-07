@@ -3,7 +3,7 @@ import torch.nn as nn
 from torch.optim import Adam
 from lightning.pytorch import LightningModule
 
-from auto.param.parameter import DefaultParameters
+from param.parameter import DefaultParameters
 
 class Parameters(DefaultParameters): # default parameters for the model
     def __init__(self):
