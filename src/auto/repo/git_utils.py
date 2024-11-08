@@ -14,6 +14,8 @@ local_run = f'{whoami}-auto-run'
 version_file = 'src/auto/repo/version.yml'
 repo_path = '.'
 
+skip_checks = ['src/task_parameters.py']
+
 def repo(strict=True):
     os.system('wandb login')
     try:
@@ -46,12 +48,18 @@ def checkout_local_dev_branch(repo):
     
 def source_modified(repo):
     # check if local_dev is ahead of local_run
-    print(repo.index.diff(None))
     if local_run not in repo.branches:
         return True
     commit1 = repo.heads[local_dev].commit
     commit2 = repo.heads[local_run].commit
-    return commit1 != commit2 or repo.is_dirty()
+    
+    
+    diff = repo.git.diff(name_only=True)
+    # remove skip_check files
+    diff = [d for d in diff if d not in skip_checks]
+    logger.info(f"Source diff: {diff}")
+    # dirty = repo.is_dirty()
+    return commit1 != commit2 or len(diff) > 0
     
 def load_version(f):
     version_data = yaml.load(open(f).read(), Loader=yaml.FullLoader)
