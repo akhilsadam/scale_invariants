@@ -12,7 +12,7 @@ from utilities.repo import understand_env
 
 def run(config):
     model = importlib.import_module(config['run_parameters']['model'])
-    parameters = model.Parameters().update(config['run_parameters']['model_parameters'])
+    parameters = model.Parameters().update(**config['run_parameters']['model_parameters'])
 
     version, task, save_path = understand_env()
     fname = save_path.split('/')[-1]
@@ -31,5 +31,8 @@ def run(config):
     loaders, shapes = _loaders(config['data'], batch_size=parameters.batch_size)
     parameters.set_shapes(shapes)
     model = model.Network(parameters)
-    wandb_logger.experiment.config.update(parameters.__dict__)
+    
+    if hasattr(wandb_logger.experiment.config, 'update'): # workaround for multi-gpu wandb logging
+        wandb_logger.experiment.config.update(parameters.__dict__)
+        
     trainer.fit(model, loaders[0], loaders[1])
