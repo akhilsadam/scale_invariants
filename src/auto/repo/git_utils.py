@@ -46,6 +46,7 @@ def checkout_local_dev_branch(repo):
     
 def source_modified(repo):
     # check if local_dev is ahead of local_run
+    print(repo.index.diff(None))
     if local_run not in repo.branches:
         return True
     commit1 = repo.heads[local_dev].commit
@@ -71,10 +72,10 @@ def tag_and_version(repo, tag=True):
         version = version_data['version']
         version[2] += 1
         version_data['version'] = version
-        version_data['task'] = 0
+        version_data['action'] = 0
     # update task number
     else:
-        version_data['task'] += 1
+        version_data['action'] += 1
     save_version(version_file, version_data)
 
     if tag:
@@ -92,9 +93,9 @@ def tag_and_version(repo, tag=True):
             repo.git.checkout(local_dev) 
     return version_data, sm
 
-def get_save_path(version_data, strict, task_name, base_save_path):
+def get_save_path(version_data, strict, action_name, base_save_path):
     vs = [str(v) for v in version_data['version']]
-    fname =  f'code_{".".join(vs)}{"" if strict else "a"}-{version_data["task"]}-{task_name}'
+    fname =  f'v-{".".join(vs)}{"" if strict else "a"}-{version_data["action"]}-{action_name}'
     sp = os.path.join(base_save_path, fname)
     logger.info(f'Save path: {sp}')
     os.makedirs(sp, exist_ok=True)
@@ -104,7 +105,7 @@ def save_env(sp):
     parts = sp.split('_')
     env = {
         'version': parts[0],
-        'task': parts[1],
+        'action': parts[1],
         'save_path': sp
     }
     os.environ.update(env)

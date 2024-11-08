@@ -17,7 +17,7 @@ from param.default_task_config import *
 
 repo = gl.repo(strict=strict_version_checks)
 version_data, source_modified_flag = gl.tag_and_version(repo, tag=strict_version_checks)
-save_path = gl.get_save_path(version_data, strict_version_checks, task_name, base_save_path)
+save_path = gl.get_save_path(version_data, strict_version_checks, action_name, base_save_path)
 gl.save_env(save_path)
 
 fileHandler = logging.FileHandler(f"{save_path}/version.log")
@@ -36,7 +36,7 @@ info = {
     'scripts_path': os.path.join(save_path,'scripts'),
     'source_modified_flag': source_modified_flag,
     'version_data': version_data,
-    'action_name': task_name,
+    'action_name': action_name,
     'strict_version_checks': strict_version_checks,
     'hostname': hostname
 }
@@ -47,8 +47,8 @@ os.makedirs(info['scripts_path'], exist_ok=True)
 # set up all runs for this task # TODO
 
 task_info = info.copy()
-task_info['task_name'] = task_name
-task_info['task_path'] = os.path.join(save_path, task_name)
+task_info['action_name'] = action_name
+task_info['task_path'] = os.path.join(save_path, action_name)
 
 
 # copy all code to task folder
