@@ -8,7 +8,7 @@ sys_config = {
 
 default_action_config = {
     'action_name': 'test',
-    'no_compute':  True, # for simple testing work
+    'no_compute': False, # for simple testing work
     'strict_version_checks': False,
     'save_frequency': 100,
     'ngpu': 1,

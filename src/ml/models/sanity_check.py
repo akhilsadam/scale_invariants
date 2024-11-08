@@ -14,7 +14,7 @@ class Parameters(DefaultParameters): # default parameters for the model
         self.batch_size = 12
         self.crit = nn.MSELoss()
         
-class SanityCheck(LightningModule):
+class Network(LightningModule):
     def __init__(self, param: DefaultParameters):
         """method used to define our model parameters"""
         super().__init__()

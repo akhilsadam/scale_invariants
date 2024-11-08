@@ -20,7 +20,7 @@ class Parameters(DefaultParameters): # default parameters for the model
         self.n_layers = 1
         self.act = nn.ReLU
         
-class SimpleSum(LightningModule):
+class Network(LightningModule):
     def __init__(self, param: DefaultParameters):
         """method used to define our model parameters"""
         super().__init__()

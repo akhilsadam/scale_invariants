@@ -42,7 +42,10 @@ def deploy_action(action_info, system):
     os.makedirs(action_info['code_path'], exist_ok=True)
     os.makedirs(action_info['scripts_path'], exist_ok=True)
     
+    # copy all code to task folder
+    os.system(f'cp -r src/ml/* {action_info["code_path"]}')
+    
     for i,task in enumerate(action_info['tasks']):
         task_info = task.copy()
         update(task_info, action_info, ['tasks'])
-        deploy_task(task_info, select(system, i=i, k=['actions','tasks']))
+        deploy_task(task_info, i, select(system, i=i, k=['actions','tasks']))

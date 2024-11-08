@@ -22,9 +22,9 @@ def write_script(filename, script):
     os.system(f'chmod +x {filename}')
 
 
-def single_run(run, runner, logfile):
+def single_run(run, runner, cnf, logfile):
     template = env.get_template('single_run.jinja')
-    script = template.render(init=init, install=install, run=run, runner=runner, logfile=logfile)
+    script = template.render(init=init, install=install, run=run, runner=runner, configfile=cnf, logfile=logfile)
     return script
     
 

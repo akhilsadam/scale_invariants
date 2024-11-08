@@ -18,7 +18,7 @@ class Parameters(DefaultParameters): # default parameters for the model
         self.batch_size = 48
         self.crit = nn.MSELoss()
         
-class SimpleCNN(LightningModule):
+class Network(LightningModule):
     def __init__(self, param: DefaultParameters):
         """method used to define our model parameters"""
         super().__init__()
