@@ -108,7 +108,7 @@ def get_save_path(version_data, strict, action_name, base_save_path):
     sp = os.path.join(base_save_path, fname)
     logger.info(f'Save path: {sp}')
     os.makedirs(sp, exist_ok=True)
-    return version, action, sp
+    return version, version_data["action"], sp
 
 def save_env(v, a, sp):
     env = {
