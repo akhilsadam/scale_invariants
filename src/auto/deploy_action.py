@@ -32,7 +32,7 @@ info = {
     'cluster_name': cluster_name,
     'no_compute': no_compute,
     'save_path': save_path,
-    'code_path': os.path.join(save_path,'code'),
+    'code_path': os.path.join(save_path,'ml'),
     'scripts_path': os.path.join(save_path,'scripts'),
     'source_modified_flag': source_modified_flag,
     'version_data': version_data,

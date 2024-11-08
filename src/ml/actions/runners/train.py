@@ -4,12 +4,12 @@ from lightning.pytorch.loggers import WandbLogger
 from lightning.pytorch.callbacks import ModelCheckpoint
 
 seed_everything(1)
-from iox.load import loaders as _loaders
-from utilities.repo import understand_env
+from ml.iox.load import loaders as _loaders
+from ml.utilities.repo import understand_env
 from auto.param.default_config import *
 
 from auto.param.default_task_config import * # add overrides
-from models.simple_sum import SimpleSum as Network, Parameters # add model selection automation
+from ml.models.simple_sum import SimpleSum as Network, Parameters # add model selection automation
 parameters = Parameters() # add overrides
 
 
