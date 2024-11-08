@@ -59,7 +59,9 @@ def source_modified(repo):
     diff = [d for d in diff if d not in skip_checks]
     logger.info(f"Source diff: {diff}")
     # dirty = repo.is_dirty()
-    return commit1 != commit2 or len(diff) > 0
+    smb = len(diff) > 0
+    sm = commit1 != commit2 or smb
+    return sm, smb
     
 def load_version(f):
     version_data = yaml.load(open(f).read(), Loader=yaml.FullLoader)
@@ -73,10 +75,10 @@ def tag_and_version(repo, tag=True):
     if local_run not in repo.branches:
         repo.create_head(local_run)
         
-    sm = source_modified(repo)
+    sm, smb = source_modified(repo)
     version_data = load_version(version_file)
     
-    if sm:
+    if (sm and tag) or smb:
         version = version_data['version']
         version[2] += 1
         version_data['version'] = version

@@ -2,11 +2,11 @@ system={
     'actions':
     [
         {
-            'action_name': 'AE-dev-2gpu-test',
+            'action_name': 'AE-dev-2gpu-control',
             'no_compute': False,
             'strict_version_checks': False,
             'save_frequency': 100,
-            'ngpu': 2,
+            'ngpu': 1,
             'data': "data/MassBay/",
             'tasks':
             [
