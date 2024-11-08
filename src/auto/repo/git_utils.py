@@ -14,7 +14,7 @@ local_run = f'{whoami}-auto-run'
 version_file = 'src/auto/repo/version.yml'
 repo_path = '.'
 
-skip_checks = ['src/task_parameters.py']
+skip_checks = ['src/auto/system_parameters.py']
 
 def repo(strict=True):
     os.system('wandb login')

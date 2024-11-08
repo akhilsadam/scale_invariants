@@ -3,6 +3,7 @@ gitpython
 logging
 pyyaml
 jinja2
+schema
 
 h5py
 torch
