@@ -103,17 +103,17 @@ def tag_and_version(repo, tag=True):
 
 def get_save_path(version_data, strict, action_name, base_save_path):
     vs = [str(v) for v in version_data['version']]
-    fname =  f'v-{".".join(vs)}{"" if strict else "a"}-{version_data["action"]}-{action_name}'
+    version = f'v-{".".join(vs)}{"" if strict else "a"}'
+    fname =  f'{version}-{version_data["action"]}-{action_name}'
     sp = os.path.join(base_save_path, fname)
     logger.info(f'Save path: {sp}')
     os.makedirs(sp, exist_ok=True)
-    return sp
+    return version, action, sp
 
-def save_env(sp):
-    parts = sp.split('_')
+def save_env(v, a, sp):
     env = {
-        'version': parts[0],
-        'action': parts[1],
+        'version': v,
+        'action': a,
         'save_path': sp
     }
     os.environ.update(env)
