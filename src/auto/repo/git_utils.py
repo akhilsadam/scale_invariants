@@ -15,6 +15,8 @@ version_file = 'src/auto/repo/version.yml'
 repo_path = '.'
 
 skip_checks = ['src/auto/system_parameters.py', version_file]
+_checks = ['src/ml/models/', 'src/ml/param/', 'src/ml/runners/', 'src/ml/iox/']
+check = lambda x: any([s in x for s in _checks]) 
 
 def repo(strict=True):
     os.system('wandb login')
@@ -56,7 +58,7 @@ def source_modified(repo):
     
     diff = repo.git.diff(name_only=True).split('\n')
     # remove skip_check files
-    diff = [d for d in diff if d not in skip_checks]
+    diff = [d for d in diff if check(d)]
     logger.info(f"Source diff: {diff}")
     # dirty = repo.is_dirty()
     # print(diff)

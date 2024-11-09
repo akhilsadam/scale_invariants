@@ -1,3 +1,5 @@
+import copy
+
 def update(d1,d2,skip):
     # update d1 with d2, skipping keys in skip
     d3 = {k:v for k,v in d2.items() if k not in skip}
@@ -26,7 +28,7 @@ def internal_update(d, u):
     return d
     
 def select(d,i, k):
-    d2 = d.copy()
+    d2 = copy.deepcopy(d)
     
     dc = d2
     for key in k[:-1]:

@@ -11,6 +11,7 @@ default_action_config = {
     'no_compute': False, # for simple testing work
     'strict_version_checks': False,
     'save_frequency': 100,
+    'debug': False,
     'ngpu': 1,
     'data': "data/MassBay/",
 }

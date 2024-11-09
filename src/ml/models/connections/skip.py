@@ -7,7 +7,7 @@ class SkipConnection(nn.Module):
         super(SkipConnection, self).__init__()
         self.m = nn.Sequential(*args)
         
-        self.weight = nn.Parameter(torch.randn(1)) # trainable parameter
+        self.weight = nn.Parameter(torch.tensor([0.0])) # trainable parameter
         
     def forward(self, x):
         return x + self.m(x) * self.weight

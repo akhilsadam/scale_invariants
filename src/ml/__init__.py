@@ -2,9 +2,6 @@ import sys, os
 import importlib
 import logging
 
-os.environ['NCCL_DEBUG'] = 'INFO'
-os.environ['NCCL_DEBUG_SUBSYS'] = 'ALL'
-
 args = sys.argv[1:]
 # action, parameters, logfile
 
@@ -28,6 +25,19 @@ def run():
         rootLogger.info(sys.argv)
         work = importlib.import_module(args[0])
         config = importlib.import_module(args[1]).config
+        
+        if config['debug']:
+            rootLogger.setLevel(logging.DEBUG)
+            from debug.anzen_torch import AnzenTorchTracer, AnzenSuite
+            att = AnzenTorchTracer(
+                ['__init__.py','train.py'], # files to check inside
+                [],# [AnzenSuite.maxmin_forward, AnzenSuite.nan_forward,],   # forward checks
+                [],# [AnzenSuite.maxmin_gradient, AnzenSuite.nan_gradient,], # backward checks
+                fwd_timeout=0 # timeout for forward pass in seconds
+                )            
+            # os.environ['NCCL_DEBUG'] = 'INFO'
+            # os.environ['NCCL_DEBUG_SUBSYS'] = 'ALL'
+            
         rootLogger.info('Starting work')
         work.run(config = config)
         rootLogger.info('Finished work')
