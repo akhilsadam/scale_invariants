@@ -46,6 +46,6 @@ class CNN(nn.Module):
             
         )
         
-        self.encode.apply(init_conv_near_identity)
-        self.decode.apply(init_conv_near_identity)
+        # self.encode.apply(init_conv_near_identity)
+        # self.decode.apply(init_conv_near_identity)
         
