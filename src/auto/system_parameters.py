@@ -2,11 +2,11 @@ system={
     'actions':
     [
         {
-            'action_name': 'AE-dev-2gpu-control',
+            'action_name': 'AE-dev',
             'no_compute': False,
             'strict_version_checks': False,
             'save_frequency': 100,
-            'ngpu': 1,
+            'ngpu': 4,
             'data': "data/MassBay/",
             'tasks':
             [
@@ -16,7 +16,11 @@ system={
                     'task_type': 'runners.train',
                     'run_parameters': {
                         'model': 'models.simple_sum',
-                        'model_parameters': {},
+                        'model_parameters': {
+                            'n_layers': 2,
+                            'batch_size': 48 // 4,  # rescale by ngpu to keep same batch size and save CPU bandwidth
+                            'latent_channels': 120,
+                        },
                     }
                 }
             ]

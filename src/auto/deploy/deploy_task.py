@@ -27,6 +27,7 @@ def deploy_task(task_info, task_id, system):
 def deploy_run(run_info, task_id, run_id, system):
     # now start each run
     run = run_info['task_type']
+    run_info['run_id'] = run_id
     runner = os.path.join(run_info['code_path'],'__init__.py')
     tr_id = f'{task_id}_{run_id}'
     param_file = os.path.join(run_info['code_path'], 'param', f'{tr_id}.py')
@@ -45,6 +46,8 @@ def deploy_run(run_info, task_id, run_id, system):
         f.write(f'config={str(run_info)}')
 
     from templates.templates import sg_engine, Bash, single_run
+
+    os.environ['save_path'] = run_info['save_path']
 
     logfile = f'{run_info["save_path"]}/.log'
     with Bash(sg_engine_script, sg_engine(**run_info, run_commands=single_run(run, runner, param, logfile.replace('.log', '_python.log')), logfile=logfile.replace('.log', '_engine.log'))):

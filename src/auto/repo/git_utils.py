@@ -14,7 +14,7 @@ local_run = f'{whoami}-auto-run'
 version_file = 'src/auto/repo/version.yml'
 repo_path = '.'
 
-skip_checks = ['src/auto/system_parameters.py']
+skip_checks = ['src/auto/system_parameters.py', version_file]
 
 def repo(strict=True):
     os.system('wandb login')
@@ -54,13 +54,15 @@ def source_modified(repo):
     commit2 = repo.heads[local_run].commit
     
     
-    diff = repo.git.diff(name_only=True)
+    diff = repo.git.diff(name_only=True).split('\n')
     # remove skip_check files
     diff = [d for d in diff if d not in skip_checks]
     logger.info(f"Source diff: {diff}")
     # dirty = repo.is_dirty()
+    print(diff)
     smb = len(diff) > 0
     sm = commit1 != commit2 or smb
+    exit()
     return sm, smb
     
 def load_version(f):

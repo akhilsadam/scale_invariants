@@ -1,6 +1,9 @@
-import sys
+import sys, os
 import importlib
 import logging
+
+os.environ['NCCL_DEBUG'] = 'INFO'
+os.environ['NCCL_DEBUG_SUBSYS'] = 'ALL'
 
 args = sys.argv[1:]
 # action, parameters, logfile
@@ -22,6 +25,7 @@ def run():
     # slightly unsafe python code execution
     try:
         rootLogger.info(f'Running auto with {args[0]} and {args[1]}')
+        rootLogger.info(sys.argv)
         work = importlib.import_module(args[0])
         config = importlib.import_module(args[1]).config
         rootLogger.info('Starting work')
