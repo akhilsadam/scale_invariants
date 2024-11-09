@@ -59,10 +59,9 @@ def source_modified(repo):
     diff = [d for d in diff if d not in skip_checks]
     logger.info(f"Source diff: {diff}")
     # dirty = repo.is_dirty()
-    print(diff)
+    # print(diff)
     smb = len(diff) > 0
     sm = commit1 != commit2 or smb
-    exit()
     return sm, smb
     
 def load_version(f):
