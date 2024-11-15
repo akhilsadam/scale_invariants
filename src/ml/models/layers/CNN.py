@@ -4,6 +4,8 @@ import torch.nn.functional as F
 
 from models.connections.skip import SkipConnection
 
+import models.act as _act
+
 def init_conv_near_identity(m):
     if isinstance(m, nn.Conv2d):
         with torch.no_grad():
@@ -21,6 +23,10 @@ def init_conv_near_identity(m):
 class CNN(nn.Module):
     def __init__(self, in_channels, latent_channels, kernel_size, n_layers, act=nn.ReLU):
         super(CNN, self).__init__()
+        
+        if isinstance(act, str):
+            act = _act.act[act]
+        
         self.encode = nn.Sequential(
             nn.Conv2d(in_channels, latent_channels, kernel_size, padding = 'same'), 
             act(),

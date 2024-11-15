@@ -2,6 +2,7 @@ import os
 import git
 import yaml
 import logging
+import time
 logger = logging.getLogger('GIT')
 
 ## TODO need to figure out auto-push when SSH keys are not active... (both normally and in container)
@@ -48,23 +49,27 @@ def checkout_local_dev_branch(repo):
         repo.create_head(local_dev)
     repo.git.checkout(local_dev) 
     
-def source_modified(repo):
+def source_modified(repo, expected_commit_hash):
     # check if local_dev is ahead of local_run
     if local_run not in repo.branches:
         return True
     commit1 = repo.heads[local_dev].commit
     commit2 = repo.heads[local_run].commit
     
+    # check if commit hash has changed
+    commit_hash = repo.heads[local_dev].commit.hexsha
+    commit_hash_changed = commit_hash != expected_commit_hash
     
-    diff = repo.git.diff(name_only=True).split('\n')
-    # remove skip_check files
+    # check diffs
+    diff = repo.git.diff(name_only=True).split('\n') # get diff against index
     diff = [d for d in diff if check(d)]
     logger.info(f"Source diff: {diff}")
-    # dirty = repo.is_dirty()
-    # print(diff)
-    smb = len(diff) > 0
-    sm = commit1 != commit2 or smb
-    return sm, smb
+
+    # create state modified flags
+    smb = (len(diff) > 0) or commit_hash_changed # source modified
+    sm = commit1 != commit2 or smb              # source modified strict (incl. run commit)
+    
+    return sm, smb, commit_hash
     
 def load_version(f):
     version_data = yaml.load(open(f).read(), Loader=yaml.FullLoader)
@@ -73,24 +78,40 @@ def load_version(f):
 def save_version(f, version_data):
     with open(f,'w') as file:
         yaml.dump(version_data, file)
-               
+       
+def remove_index_lock():
+    if os.path.exists('.git/index.lock'):
+        logger.warn('Automatically removing .git/index.lock (in 2s); please make sure no other git process is running.')
+        time.sleep(2)
+        os.remove('.git/index.lock')    
+        
 def tag_and_version(repo, tag=True):
     if local_run not in repo.branches:
         repo.create_head(local_run)
         
-    sm, smb = source_modified(repo)
-    version_data = load_version(version_file)
-    
+    version_data = load_version(version_file)    
+    expected_commit_hash = version_data['commit']
+    sm, smb, commit_hash = source_modified(repo, expected_commit_hash)
+        
     if (sm and tag) or smb:
         version = version_data['version']
         version[2] += 1
         version_data['version'] = version
+        version_data['commit'] = commit_hash
         version_data['action'] = 0
     # update task number
     else:
         version_data['action'] += 1
     save_version(version_file, version_data)
-
+        
+    try:        
+        repo.git.add('-u') # update index for next diff check
+        remove_index_lock() # remove again just in case
+    except Exception as e:
+        remove_index_lock()
+        repo.git.add('-u')
+        remove_index_lock() # remove again just in case    
+    
     if tag:
         try:
             if sm:

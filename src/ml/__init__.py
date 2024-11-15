@@ -39,7 +39,7 @@ def run():
             # os.environ['NCCL_DEBUG_SUBSYS'] = 'ALL'
             
         rootLogger.info('Starting work')
-        work.run(config = config)
+        work.run(config = config, py_logger=rootLogger)
         rootLogger.info('Finished work')
     except Exception as e:
         rootLogger.error(f'Error in auto: {e}')

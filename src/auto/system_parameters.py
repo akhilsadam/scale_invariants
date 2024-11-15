@@ -11,38 +11,50 @@ system={
             'data': "data/MassBay/",
             'tasks':
             [
-                {
-                    'task_name': 'CNNAE-dev',
-                    'task_parameters': {}, # will scan over these if not empty
-                    'task_type': 'runners.train',
-                    'run_parameters': {
-                        'model': 'models.simple_cnn',
-                        'model_parameters': {
-                            'n_layers': 0,
-                            'batch_size': 24,  # rescale by ngpu to keep same batch size and save CPU bandwidth
-                            'cnn_channels': 10,
-                            'latent_channels': 120,
-                            'lr': 0.01,
-                            'it': 4000,
-                        },
-                    },
-                },
-                {
-                    'task_name': 'SumAE-dev',
+                # {
+                #     'task_name': 'CNNAE-dev',
+                #     'task_parameters': {}, # will scan over these if not empty
+                #     'task_type': 'runners.train',
+                #     'run_parameters': {
+                #         'model': 'models.simple_cnn',
+                #         'model_parameters': {
+                #             'n_layers': 0,
+                #             'batch_size': 24,  # rescale by ngpu to keep same batch size and save CPU bandwidth
+                #             'cnn_channels': 10,
+                #             'latent_channels': 120,
+                #             'lr': 0.01,
+                #             'it': 4000,
+                #         },
+                #     },
+                # },
+                # *[{
+                #     'task_name': f'SumAE-dev-{act}',
+                #     'task_parameters': {}, # will scan over these if not empty
+                #     'task_type': 'runners.train',
+                #     'run_parameters': {
+                #         'model': 'models.simple_sum',
+                #         'model_parameters': {
+                #             'n_layers': 3,
+                #             'batch_size': 24 // 2,  # rescale by ngpu to keep same batch size and save CPU bandwidth
+                #             'latent_channels': 120,
+                #             'act': act,
+                #             'lr': 5e-4,
+                #             'it': 2000,
+                #         },
+                #         'loader_parameters': {'num_workers': 16},
+                #     }
+                # } for act in ['relu']]
+                *[{
+                    'task_name': f'SumAE-dev-{act}-test',
                     'task_parameters': {}, # will scan over these if not empty
                     'task_type': 'runners.train',
                     'run_parameters': {
                         'model': 'models.simple_sum',
-                        'model_parameters': {
-                            'n_layers': 0,
-                            'batch_size': 24,  # rescale by ngpu to keep same batch size and save CPU bandwidth
-                            'latent_channels': 120,
-                            'lr': 0.01,
-                            'it': 4000,
-                        },
+                        'test_only': True,
+                        'load_from': 'run/v-0.0.174a-3-AE-dev/0-SumAE-dev/0/ckpt',
+                        'loader_parameters': {'num_workers': 16},
                     }
-                    
-                }
+                } for act in ['relu']]
             ]
         },
      ]

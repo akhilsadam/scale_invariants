@@ -2,9 +2,14 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+import models.act as _act
+
 class Sum_Compressor(nn.Module):
     def __init__(self, in_channels, latent_channels, n_layers=1, act=nn.ReLU):
         super(Sum_Compressor, self).__init__()
+        
+        if isinstance(act, str):
+            act = _act.act[act]
         
         pos = 2
         imd_chan = in_channels + latent_channels + pos

@@ -13,7 +13,7 @@ class CNN_AE(nn.Module):
         self.code_chan = in_channels + cnn_chan
 
         self.net = CNN(in_channels, cnn_chan, kernel_size, n_CNN_layers, act)
-        self.code = Sum_Compressor(code_chan, latent_channels, n_layers, act)
+        self.code = Sum_Compressor(self.code_chan, latent_channels, n_layers, act)
         
     def compressor(self, x):
         cnn_code = self.net.encode(x)
@@ -21,7 +21,8 @@ class CNN_AE(nn.Module):
         global_code = self.code.compressor(local_code)
         return global_code
     
-    def decompressor(self, global_code, lshape):
+    def decompressor(self, global_code, _lshape):
+        lshape = list(_lshape)
         lshape[1] = self.code_chan
         local_code = self.code.decompressor(global_code, lshape)
         base_code = local_code[:, :self.in_channels, :, :]

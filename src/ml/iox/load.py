@@ -39,7 +39,7 @@ def loaders(folder, **kwargs):
     datasets = [train, test, infer]
     logger.info('normalization complete')
     
-    _loaders = [DataLoader(data, **kwargs, shuffle=shuffle) for data, shuffle in zip(datasets, [True, False, False])]
+    _loaders = [DataLoader(data, **kwargs, shuffle=shuffle, pin_memory=True) for data, shuffle in zip(datasets, [True, False, False])]
     logger.info('dataloaders created')
     return _loaders, [d.shape for d in datasets]
     

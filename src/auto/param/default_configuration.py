@@ -19,6 +19,9 @@ default_action_config = {
 run_template = Schema({
     Or('model', 'analysis'): str,
     Optional('model_parameters'): dict,
+    Optional('loader_parameters'): dict,
+    Optional('load_from'): str,
+    Optional('test_only'): bool,
 })
 
 task_template = Schema({

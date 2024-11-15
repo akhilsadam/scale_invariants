@@ -4,6 +4,7 @@ logging
 pyyaml
 jinja2
 schema
+gputil
 
 h5py
 torch
