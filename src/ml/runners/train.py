@@ -11,7 +11,7 @@ import numpy as np
 seed_everything(1)
 from iox.load import loaders as _loaders
 from utilities.repo import understand_env
-from utilities.gpulog import GPU_util
+# from utilities.gpulog import GPU_util # TODO
 
 
 def run(config, py_logger):
@@ -38,7 +38,7 @@ def run(config, py_logger):
             dirpath=os.path.join(save_path,"ckpt/"),
             every_n_train_steps=config['save_frequency'],
         ),
-        GPU_util(wandb_logger)
+        # GPU_util(wandb_logger) # TODO
     ]
 
     loaders, shapes = _loaders(config['data'], batch_size=parameters.batch_size,
