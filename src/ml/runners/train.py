@@ -40,18 +40,25 @@ def run(config, py_logger):
         ),
         # GPU_util(wandb_logger) # TODO
     ]
-
-    loaders, shapes = _loaders(config['data'], batch_size=parameters.batch_size,
-                               **config['run_parameters'].get('loader_parameters', {}))
     
     model = importlib.import_module(config['run_parameters']['model'])
         
     if run_p.get('load_from', False):
         model = model.load_from_checkpoint(run_p['load_from'])
+        
+        
+        loaders, shapes = _loaders(config['data'], batch_size=model.param.batch_size,
+                               **config['run_parameters'].get('loader_parameters', {}))
+        
         py_logger.info(f'loaded model from {run_p["load_from"]}')
+        
     else:
         parameters = model.Parameters().update(**config['run_parameters']['model_parameters'])
         config['run_parameters']['model_parameters'].update(parameters.__dict__) # so now they are the same
+        
+        
+        loaders, shapes = _loaders(config['data'], batch_size=parameters.batch_size,
+                               **config['run_parameters'].get('loader_parameters', {}))
         
         parameters.set_shapes(shapes)
         model = model.Network(parameters)
