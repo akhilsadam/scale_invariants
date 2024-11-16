@@ -3,7 +3,7 @@ from schema import Schema, And, Use, Optional, Or
 sys_config = {
     'project_name': 'scale-invariants',
     'cluster_name': 'mseas.mit.edu',
-    'base_save_path': 'run/'
+    'base_save_path': 'run/',
 }
 
 default_action_config = {

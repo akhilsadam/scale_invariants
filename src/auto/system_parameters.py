@@ -51,7 +51,7 @@ system={
                     'run_parameters': {
                         'model': 'models.simple_sum',
                         'test_only': True,
-                        'load_from': 'run/v-0.0.174a-3-AE-dev/0-SumAE-dev/0/ckpt',
+                        'load_from': 'run/v-0.0.174a-3-AE-dev/0-SumAE-dev/0/ckpt/epoch=2117-step=36000.ckpt',
                         'loader_parameters': {'num_workers': 16},
                     }
                 } for act in ['relu']]

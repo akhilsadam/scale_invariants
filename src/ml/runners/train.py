@@ -44,8 +44,7 @@ def run(config, py_logger):
     model = importlib.import_module(config['run_parameters']['model'])
         
     if run_p.get('load_from', False):
-        model = model.load_from_checkpoint(run_p['load_from'])
-        
+        model = model.Network.load_from_checkpoint(run_p['load_from'])
         
         loaders, shapes = _loaders(config['data'], batch_size=model.param.batch_size,
                                **config['run_parameters'].get('loader_parameters', {}))
@@ -86,5 +85,10 @@ def run(config, py_logger):
     )    
     valid, infer = tester.predict(model, dataloaders=(loaders[1], loaders[2]))
     py_logger.info('tester finished')
-    np.savez(os.path.join(save_path, 'valid.npy'), valid)
-    np.savez(os.path.join(save_path, 'infer.npy'), infer)
+    
+    # cat step, dangerous
+    valid = np.concatenate(valid, axis=0)
+    infer = np.concatenate(infer, axis=0)
+    
+    np.savez(os.path.join(save_path, 'valid'), valid)
+    np.savez(os.path.join(save_path, 'infer'), infer)
