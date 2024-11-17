@@ -8,3 +8,7 @@ scale_invariants.o*
 .venv/
 .vscode/
 sw/
+j-runtime
+jupyterlite/
+jupyterlite-*/
+notebooks/

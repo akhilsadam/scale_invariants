@@ -1,0 +1,56 @@
+<script src="//code.jquery.com/jquery-1.8.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.3.0/jquery.form.min.js"></script>
+<script>
+function ajaxcall(){
+    var _username = $("#username").val();
+    var _password = $("#password").val(); 
+   $("#response_").html('Waiting for JupyterLab to start...');
+   $.ajax({
+        type: "POST", 
+        url: "run.php",  
+        data: {
+            scriptn: "jupyter-init.sh",
+            username: _username,
+            password: _password,
+        },
+        success: function(response){
+            if (response.length > 1){
+                console.log('success');
+                $("#response_").html('Redirecting...');
+                $.ajax({
+                    type: "POST", 
+                    url: "run.php",  
+                    data: {
+                        scriptn: "jupyter-create.sh",
+                        username: _username,
+                        password: _password,
+                    },
+                    success: function(resp){
+                        console.log(resp);
+                        window.location.href = "../../../"+resp[1];
+                    },
+                    dataType:"json"
+                })
+            }
+            else{
+                console.log('error');
+                $("#response_").html(response);
+            }
+        },
+        error: function(response){
+            console.log('error');
+            $("#response_").html(response);
+        },
+        dataType:"json"
+    })
+}
+</script>
+
+<div id="request_">
+    <label for="username">username:</label>
+    <input type="text" id="username" name="username" value="a1744874"><br>
+    <label for="password">password:</label>
+    <input type="password" id="password" name="password" value=""><br>
+    <input onclick="ajaxcall()" type="submit" value="Request Jupyter Notebook">
+</div>
+<div id="response_"></div>
