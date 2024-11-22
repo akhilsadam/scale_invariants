@@ -12,5 +12,5 @@
 #$ -o /dev/null
 
 date
-jupyter lab --NotebookApp.token='' --port ${JPORT} --no-browser
+jupyter lab --NotebookApp.token='' --port 859 --no-browser
 date
