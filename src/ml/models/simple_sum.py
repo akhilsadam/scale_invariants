@@ -25,7 +25,7 @@ class Parameters(DefaultParameters): # default parameters for the model
 class Network(NetInterface):
     def __init__(self, param: DefaultParameters):
         """method used to define our model parameters"""
-        super(param).__init__()
+        super().__init__(param)
 
         self.model = Sum_AE(in_channels=param.in_channels, latent_channels=param.latent_channels, n_layers=param.n_layers, act=param.act)
         

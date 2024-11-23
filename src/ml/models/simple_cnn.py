@@ -28,7 +28,7 @@ class Parameters(DefaultParameters): # default parameters for the model
 class Network(NetInterface):
     def __init__(self, param: DefaultParameters):
         """method used to define our model parameters"""
-        super(param).__init__()
+        super().__init__(param)
 
         self.model = CNN_AE(in_channels=param.in_channels, 
                             cnn_chan=param.cnn_channels,

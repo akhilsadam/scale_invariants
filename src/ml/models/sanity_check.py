@@ -19,7 +19,7 @@ class Parameters(DefaultParameters): # default parameters for the model
 class Network(NetInterface):
     def __init__(self, param: DefaultParameters):
         """method used to define our model parameters"""
-        super(param).__init__()
+        super().__init__(param)
 
         self.weight = nn.Parameter(torch.randn(1)) # trainable parameter
         
