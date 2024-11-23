@@ -1,5 +1,5 @@
 import os
-from param.default_configuration import *
+from parameters.default_configuration import *
 
 from deploy.deploy_action import deploy_action
 from deploy.util import select

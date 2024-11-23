@@ -3,7 +3,8 @@ import torch.nn as nn
 from torch.optim import Adam
 from lightning.pytorch import LightningModule
 
-from param.parameter import DefaultParameters
+from parameters.parameter import DefaultParameters
+from models.interface import NetInterface
 
 class Parameters(DefaultParameters): # default parameters for the model
     def __init__(self):
@@ -13,12 +14,12 @@ class Parameters(DefaultParameters): # default parameters for the model
         self.it = 4000
         self.batch_size = 12
         self.crit = nn.MSELoss()
+        self.vcrit = nn.MSELoss()
         
-class Network(LightningModule):
+class Network(NetInterface):
     def __init__(self, param: DefaultParameters):
         """method used to define our model parameters"""
-        super().__init__()
-        self.param = param
+        super(param).__init__()
 
         self.weight = nn.Parameter(torch.randn(1)) # trainable parameter
         
@@ -26,23 +27,3 @@ class Network(LightningModule):
 
     def forward(self, x):
         return x * self.weight
-
-    def training_step(self, batch, batch_idx):
-        x = batch
-        x_hat = self(x)
-        loss = self.param.crit(x_hat, x)
-        # Log loss and metric
-        self.log("train_loss", loss)
-        return loss
-
-    def validation_step(self, batch, batch_idx):
-        x = batch
-        x_hat = self(x)
-        loss = self.param.crit(x_hat, x)
-        # Log loss and metric
-        self.log("valid_loss", loss)
-        return x_hat - x
-
-    def configure_optimizers(self):
-        """defines model optimizer"""
-        return Adam(self.parameters(), lr=self.param.lr)

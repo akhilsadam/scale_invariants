@@ -11,5 +11,10 @@ torch
 lightning
 wandb
 numpy
+einops
 matplotlib
+holoviews
+jupyter-bokeh
+# numba
+opencv-python
 jpcm

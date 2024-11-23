@@ -9,8 +9,8 @@
 #$ -l gpu=1
 #$ -N scale_invariants_jupyter
 #$ -q ibgpu.q
-#$ -o /dev/null
+#$ -o jup.log
 
 date
-jupyter lab --NotebookApp.token='' --port 859 --no-browser
+make -B jupyter
 date

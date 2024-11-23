@@ -30,8 +30,8 @@ def deploy_run(run_info, task_id, run_id, system):
     run_info['run_id'] = run_id
     runner = os.path.join(run_info['code_path'],'__init__.py')
     tr_id = f'{task_id}_{run_id}'
-    param_file = os.path.join(run_info['code_path'], 'param', f'{tr_id}.py')
-    param = f'param.{tr_id}'
+    param_file = os.path.join(run_info['code_path'], 'parameters', f'{tr_id}.py')
+    param = f'parameters.{tr_id}'
 
     task_path = run_info['task_path']
     run_info['save_path'] = os.path.join(task_path, str(run_id))

@@ -1,10 +1,15 @@
 <script src="//code.jquery.com/jquery-1.8.0.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.3.0/jquery.form.min.js"></script>
+<link rel="stylesheet" href="style.css">
 <script>
-function ajaxcall(){
+
+function ajaxrequest(){
     var _username = $("#username").val();
     var _password = $("#password").val(); 
+
+
    $("#response_").html('Waiting for JupyterLab to start...');
+
    $.ajax({
         type: "POST", 
         url: "run.php",  
@@ -16,23 +21,21 @@ function ajaxcall(){
         success: function(response){
             console.log(response);
             if (response.length > 1){
-                console.log('success');
-                
-                $("#response_").html('Redirecting...');
+                var _jid = response[1]
+                console.log(_jid);
                 $.ajax({
                     type: "POST", 
                     url: "run.php",  
                     data: {
-                        scriptn: "jupyter-create.sh",
+                        scriptn: "tunnel.sh",
                         username: _username,
                         password: _password,
                     },
-                    success: function(resp){
-                        console.log(resp);
-                        window.location.href = "../../../"+resp[1];
-                    },
-                    dataType:"json"
-                })
+                    success: function(res) {
+                        console.log(res);
+                    }});
+                $("#response_").html('');
+
             }
             else{
                 console.log('error');
@@ -46,6 +49,38 @@ function ajaxcall(){
         dataType:"json"
     })
 }
+
+function ajaxcancel(){
+    var _username = $("#username").val();
+    var _password = $("#password").val(); 
+    $.ajax({
+        type: "POST", 
+        url: "run.php",  
+        data: {
+            scriptn: "jupyter-cancel.sh",
+            username: _username,
+            password: _password,
+        },
+        success: function(response){
+            if (response.length > 1){
+                $("#response_").html(response[1]);
+            }
+            else{
+                $("#response_").html(response);
+            }
+        },
+        dataType:"json"
+    });
+}
+
+function ajaxssh(){
+    var _username = $("#username").val();
+    var _password = $("#password").val();
+    $("#response_").html('Establishing SSH...');
+    revtun(_username, _password);
+    $("#response_").html('Connected.');
+}
+
 </script>
 
 <div id="request_">
@@ -53,7 +88,11 @@ function ajaxcall(){
     <input type="text" id="username" name="username" value="a1744874"><br>
     <label for="password">password:</label>
     <input type="password" id="password" name="password" value=""><br>
-    <input onclick="ajaxcall()" type="submit" value="Request Jupyter Notebook">
+    <input onclick="ajaxrequest()" type="submit" value="Request">
+    <input onclick="ajaxcancel()" type="submit" value="Cancel">
+    <input onclick="ajaxssh()" type="submit" value="RevSSH">
 </div>
 <div id="response_"></div>
-<iframe allow="cross-origin-isolated" src="http://mseas.mit.edu:8596/lab"  width="100%" height="80%"></iframe>
+<div class="view">
+<iframe allow="cross-origin-isolated" src="http://localhost:8596/lab" id="view" width="100%" height="80%"></iframe>
+</div>

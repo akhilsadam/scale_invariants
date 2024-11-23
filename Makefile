@@ -68,6 +68,6 @@ jupyter: # no password/token needed since this will already be behind auth.
 	source ${init}/conda_up.sh
 	source ${init}/venv_up.sh
 	uv pip install -r ${install}/web_requirements.txt
-	jupyter lab --NotebookApp.token='' --ServerApp.tornado_settings='{"headers":{"Content-Security-Policy":"self http://mseas.mit.edu:${JPORT}/ "}}' --ServerApp.ip='0.0.0.0' --ServerApp.allow_origin="https://mseas.mit.edu" --ServerApp.disable_check_xsrf=True --port ${JPORT} --no-browser
+	jupyter lab --IdentityProvider.token='' --ServerApp.tornado_settings='{"headers":{"Content-Security-Policy":"self http://mseas.mit.edu:${JPORT}/ "}}' --ServerApp.ip='0.0.0.0' --ServerApp.allow_origin="https://mseas.mit.edu" --ServerApp.disable_check_xsrf=True --port ${JPORT} --no-browser
 	- deactivate
 	- conda deactivate
