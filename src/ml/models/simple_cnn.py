@@ -18,11 +18,10 @@ class Parameters(DefaultParameters): # default parameters for the model
         self.crit = nn.MSELoss()
         self.vcrit = nn.MSELoss() 
          
-        self.cnn_channels = 10
-        self.latent_channels = 80
+        self.cnn_channels = 20
+        self.latent_channels = 120
         self.kernel_size = 5
         self.n_layers = 1
-        self.n_CNN_layers = 1
         self.act = nn.ReLU
         
 class Network(NetInterface):
@@ -33,8 +32,9 @@ class Network(NetInterface):
         self.model = CNN_AE(in_channels=param.in_channels, 
                             cnn_chan=param.cnn_channels,
                             latent_channels=param.latent_channels,
-                            kernel_size=param.kernel_size, n_layers=param.n_layers,
-                            n_CNN_layers=param.n_CNN_layers, act=param.act)
+                            kernel_size=param.kernel_size,
+                            n_layers=param.n_layers,
+                            act=param.act)
         
         self.save_hyperparameters() # save hyper-parameters to self.hparams (auto-logged by W&B)
 

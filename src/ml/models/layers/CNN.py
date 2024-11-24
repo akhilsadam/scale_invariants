@@ -21,36 +21,27 @@ def init_conv_near_identity(m):
                 nn.init.zeros_(m.bias)
 
 class CNN(nn.Module):
-    def __init__(self, in_channels, latent_channels, kernel_size, n_layers, act=nn.ReLU):
+    def __init__(self, in_channels, latent_channels, kernel_size):
         super(CNN, self).__init__()
         
-        if isinstance(act, str):
-            act = _act.act[act]
+        # if isinstance(act, str):
+        #     act = _act.act[act]
         
-        self.encode = nn.Sequential(
-            nn.Conv2d(in_channels, latent_channels, kernel_size, padding = 'same'), 
-            act(),
-            nn.Conv2d(latent_channels, latent_channels, kernel_size, padding='same'),
-            *([SkipConnection(
-                act(),
-                nn.Conv2d(latent_channels, latent_channels, kernel_size, padding='same'),
-                act(),
-                nn.Conv2d(latent_channels, latent_channels, kernel_size, padding='same'),
-            ),] * (n_layers - 1)),
-        )
+        self.encode = nn.Conv2d(in_channels, latent_channels, kernel_size, padding='same')
         
-        self.decode = nn.Sequential(
-            *([SkipConnection(
-                nn.Conv2d(latent_channels, latent_channels, kernel_size, padding='same'),
-                act(),
-                nn.Conv2d(latent_channels, latent_channels, kernel_size, padding='same'),
-                act(),
-            ),] * (n_layers - 1)),
-            nn.Conv2d(latent_channels, latent_channels, kernel_size, padding='same'),
-            act(),             
-            nn.Conv2d(latent_channels, in_channels, kernel_size, padding='same'),
-            
-        )
+        # self.encode = nn.Sequential(
+        #     nn.Conv2d(in_channels, latent_channels, kernel_size, padding = 'same'), 
+        #     act(),
+        #     nn.Conv2d(latent_channels, latent_channels, kernel_size, padding='same'),
+        # )
+        
+        self.decode = nn.Conv2d(latent_channels, in_channels, kernel_size, padding='same')
+        
+        # self.decode = nn.Sequential(
+        #     nn.Conv2d(latent_channels, latent_channels, kernel_size, padding='same'),
+        #     act(),             
+        #     nn.Conv2d(latent_channels, in_channels, kernel_size, padding='same'), 
+        # )
         
         # self.encode.apply(init_conv_near_identity)
         # self.decode.apply(init_conv_near_identity)

@@ -1,0 +1,74 @@
+:root {
+    --min-font-size: 14px;
+    --med-font-size: 18px;
+    --hdk-font-size: 22px;
+    --uhd-font-size: 28px;
+    --kotoba: Aron Grotesque, Montserrat;
+    --kotoba2: Yuji Boku, Montserrat;
+    --code: 'Poppins', sans-serif;
+}
+
+h1 {
+    font-family: var(--kotoba2);
+    font-size: 2em;
+}
+
+body, p{
+    font-family: var(--kotoba);
+    font-size: var(--med-font-size);
+    background-color: var(--kokushoku);
+    color: var(--mashiro);
+}
+
+li {
+    font-size: var(--med-font-size) !important;
+}
+
+p{
+    margin-left: 2em;
+}
+
+body{
+    width: 90%;
+    margin-left: 5%;
+}
+.huge {
+    /* font-size: 80px; */
+    font-size: max( min(10vh, 10vw), var(--uhd-font-size));
+}
+
+
+/* .heading {
+    font-size: 28px;
+} */
+
+.large {
+    /* font-size: 22px; */
+    font-size: max( min(2.75vh, 2.75vw), var(--hdk-font-size));
+}
+
+.normal {
+    /* font-size: 18px; */
+    font-size: max( min(2.25vh, 2.25vw), var(--med-font-size));
+}
+
+.small {
+    /* font-size: 14px; */
+    font-size: max( min(1.75vh, 1.75vw), var(--min-font-size));
+}
+
+.bold {
+    font-weight: bold;
+}
+
+li {
+    font-size: 14px;
+    margin-left: 10px;
+    list-style-type: disc;
+    display: list-item;
+}
+
+.card h1 {
+    font-size: 1em !important;
+    font-family: 'Comfortaa' !important;
+}

@@ -16,5 +16,6 @@ matplotlib
 holoviews
 jupyter-bokeh
 # numba
-opencv-python
+# opencv-python
+ffmpeg-python
 jpcm

@@ -27,7 +27,7 @@ class NetInterface(LightningModule):
         self.log("valid_loss", loss)
         return torch.stack([x_hat - x, x], dim=1)
     
-    def predict_step(self, batch, batch_idx):
+    def predict_step(self, batch, batch_idx, dataloader_idx=0):
         x = batch
         x_hat = self(x)
         return torch.stack([x_hat - x, x], dim=1)

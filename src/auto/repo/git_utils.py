@@ -16,7 +16,7 @@ version_file = 'src/auto/repo/version.yml'
 repo_path = '.'
 
 skip_checks = ['src/auto/system_parameters.py', version_file]
-_checks = ['src/ml/models/', 'src/ml/param/', 'src/ml/runners/', 'src/ml/iox/']
+_checks = ['src/ml/models/', 'src/ml/models/layers/', 'src/ml/models/connections/', 'src/ml/models/blocks/', 'src/ml/models/act/', 'src/ml/param/', 'src/ml/runners/', 'src/ml/iox/']
 check = lambda x: any([s in x for s in _checks]) 
 
 def repo(strict=True):

@@ -12,3 +12,6 @@ j-runtime
 jupyterlite/
 jupyterlite-*/
 notebooks/
+notebooks
+jup.log
+notes
