@@ -1,7 +1,5 @@
 import torch
 import torch.nn as nn
-from torch.optim import Adam
-from lightning.pytorch import LightningModule
 
 from parameters.parameter import DefaultParameters
 from models.interface import NetInterface

@@ -12,22 +12,40 @@
 
 </head>
 <body>
+    <div class="title-toggle">
+        <div class="toggle-switch">
+          <label
+            ><input type="checkbox" id="toggle-input" /><span
+              class="slider"
+            ></span
+          ></label>
+        </div>
+      </div>
   <div id="content"></div>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="ld.js"></script>
   <script>
     fetch('log.md')
   .then(response => response.text())
   .then(text => {
     // Do something with the fetched text
-    console.log(text);
+    // console.log(text);
     document.getElementById('content').innerHTML =
       marked.parse(text);
+
+    let chtml;
+    document.querySelectorAll('#plot').forEach((plot) => {
+        chtml = plot.innerHTML;
+        console.log(plot);
+        plot.innerHTML = `<video controls src=https://mseas.mit.edu/group/a1744874/ml_scope/scale_invariants/${plot.dataset.src} title=${plot.title} preload="auto"></video>`;
+      });
 
   })
   .catch(error => {
     // Handle any errors
     console.error('Error fetching text:', error);
   });
+
   </script>
 </body>
 </html>

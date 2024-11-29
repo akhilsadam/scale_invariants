@@ -4,6 +4,8 @@ import torch.nn.functional as F
 
 from models.layers.sum_compressor import Sum_Compressor
 from models.layers.linear_channel_compressor import Linear_Channel_Compressor
+from models.layers.CNN import CNN
+
 
 class CNN_AE(nn.Module):
     def __init__(self, in_channels, cnn_chan, latent_channels, kernel_size, n_layers, act):
@@ -18,16 +20,17 @@ class CNN_AE(nn.Module):
         self.in_compressor = Linear_Channel_Compressor(in_channels, latent_channels, 1, act) # single hidden layer (2 layer) sum compressor
         self.out_decompressor = Linear_Channel_Compressor(latent_channels, in_channels, 1, act) # single hidden layer (2 layer) sum compressor
         
-        
         self.sum_compressor = Sum_Compressor(latent_channels, latent_channels, 1, act) # single hidden layer (2 layer) sum compressor
         self.fwd_cnns = \
             nn.ModuleList([
                 nn.Conv2d(latent_channels, cnn_chan, kernel_size, padding='same') # single layer CNN
+                # CNN(latent_channels, cnn_chan, kernel_size)
                 for _ in range(n_layers)
             ])
         self.bwd_cnns = \
             nn.ModuleList([
                 nn.Conv2d(latent_channels, cnn_chan, kernel_size, padding='same') # single layer CNN
+                # CNN(latent_channels, cnn_chan, kernel_size)
                 for _ in range(n_layers)
             ])
         self.forward_lins = \

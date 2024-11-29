@@ -4,47 +4,102 @@ system={
         {
             'action_name': 'AE-dev',
             'no_compute': False,
-            'strict_version_checks': False,
+            'strict_version_checks': True,
             'debug': False,
             'save_frequency': 100,
             'ngpu': 2,
-            'data': "data/MassBay/",
+            'data': "data/KHI/",
             'tasks':
             [
-                # {
-                #     'task_name': 'CNNAE-dev',
+            # *[{
+            #         'task_name': f'IntQuant-dev',
+            #         'task_parameters': {}, # will scan over these if not empty
+            #         'task_type': 'runners.train',
+            #         'run_parameters': {
+            #             'model': 'models.simple_integer',
+            #             'model_parameters': {
+            #                 'n_layers': 1,
+            #                 'batch_size': 48 // 2,  # rescale by ngpu to keep same batch size and save CPU bandwidth
+            #                 'lr': 5e-12,
+            #                 'it': 4,
+            #             },
+            #             'loader_parameters': {'num_workers': 32},
+            #         }
+            #     } for act in ['relu']]
+                # *[{
+                #     'task_name': f'CNNAE-dev-{act}',
                 #     'task_parameters': {}, # will scan over these if not empty
                 #     'task_type': 'runners.train',
                 #     'run_parameters': {
                 #         'model': 'models.simple_cnn',
                 #         'model_parameters': {
-                #             'n_layers': 0,
-                #             'batch_size': 24,  # rescale by ngpu to keep same batch size and save CPU bandwidth
+                #             'n_layers': 3,
+                #             'batch_size': 48 // 2,  # rescale by ngpu to keep same batch size and save CPU bandwidth
+                #             'latent_channels': 20,
                 #             'cnn_channels': 10,
-                #             'latent_channels': 120,
-                #             'lr': 0.01,
+                #             'act': act,
+                #             'lr': 5e-4,
                 #             'it': 4000,
                 #         },
-                #     },
-                # },
+                #         'loader_parameters': {'num_workers': 32},
+                #     }
+                # } for act in ['sine']]
                 *[{
-                    'task_name': f'CNNAE-dev-{act}',
+                    'task_name': f'KHI-CNN_AE-EMD-{act}',
                     'task_parameters': {}, # will scan over these if not empty
                     'task_type': 'runners.train',
                     'run_parameters': {
                         'model': 'models.simple_cnn',
                         'model_parameters': {
-                            'n_layers': 1, #3,
+                            'n_layers': 1,
                             'batch_size': 24 // 2,  # rescale by ngpu to keep same batch size and save CPU bandwidth
                             'latent_channels': 120,
                             'cnn_channels': 60,
                             'act': act,
+                            'crit': ('L2_Kernel_EMD', {'kernel_size': 10}),
                             'lr': 5e-4,
                             'it': 36000,
                         },
                         'loader_parameters': {'num_workers': 16},
                     }
-                } for act in ['relu','sine']]
+                } for act in ['sine']],
+                # *[{
+                #     'task_name': f'KHI-Split_AE-EMD-{act}',
+                #     'task_parameters': {}, # will scan over these if not empty
+                #     'task_type': 'runners.train',
+                #     'run_parameters': {
+                #         'model': 'models.split_cnn',
+                #         'model_parameters': {
+                #             'n_layers': 1,
+                #             'batch_size': 24 // 2,  # rescale by ngpu to keep same batch size and save CPU bandwidth
+                #             'latent_channels': 120,
+                #             'cnn_channels': 60,
+                #             'act': act,
+                #             'crit': ('L2_Kernel_EMD', {'kernel_size': 10}),
+                #             'lr': 5e-4,
+                #             'it': 36000,
+                #         },
+                #         'loader_parameters': {'num_workers': 16},
+                #     }
+                # } for act in ['sine']]
+                # *[{
+                #     'task_name': f'SumAE-dev-{act}',
+                #     'task_parameters': {}, # will scan over these if not empty
+                #     'task_type': 'runners.train',
+                #     'run_parameters': {
+                #         'model': 'models.simple_sum',
+                #         'model_parameters': {
+                #             'n_layers': 3,
+                #             'batch_size': 24 // 2,  # rescale by ngpu to keep same batch size and save CPU bandwidth
+                #             'latent_channels': 120,
+                #             # 'cnn_channels': 60,
+                #             'act': act,
+                #             'lr': 5e-4,
+                #             'it': 36000,
+                #         },
+                #         'loader_parameters': {'num_workers': 16},
+                #     }
+                # } for act in ['add_sine']]
                 # *[{
                 #     'task_name': f'SumAE-dev-{act}-test',
                 #     'task_parameters': {}, # will scan over these if not empty

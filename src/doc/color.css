@@ -33,15 +33,28 @@
     --kokushoku-alph: rgba(23, 20, 18, 0.2);
     /* not accurate */
     --aijiro-haiiro: #A0A3A4;
+    --konjo-iro-haiiro: #ebf3ff;
     --haiiro: rgba(91, 90, 92, 0.5);
     --sukaitsuri-iro: rgb(220, 240, 250);
+    --sukaitsuri-iro-a: rgb(195, 203, 208);
+    --sukaitsuri-iro-b: rgb(60, 52, 47);
     /* default */
     --nandemonai: rgba(0, 0, 0, 0);
     --shiro: var(--hakushi);
     --kuro: rgb(0, 0, 0);
     --shiro-kotoba: var(--aijiro);
     --kuro-kotoba: var(--kurobeni);
+
+    --dark-primary: var(--kuro);
+    --light-primary: var(--sukaitsuri-iro-a);
+    --dark-secondary: var(--mashiro);
+    --light-secondary: var(--sukaitsuri-iro-b);
+    --haiiro-d: var(--haiiro);
+    --haiiro-l: var(--kuro);
+    --light-primary-slider:var(--gunjo-iro);
 }
+
+
 
 .alert {
     color: var(--karakurenai);

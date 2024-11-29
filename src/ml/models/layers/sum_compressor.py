@@ -53,4 +53,15 @@ class Sum_Compressor(nn.Module):
         x = xp.permute(0, 3, 1, 2) # B, C, H, W
         return x
         
+    def decompressor_w_pos(self, z_sum, z_pos, xshape):
+        xpos = (torch.arange(xshape[-2], device=z_sum.device)[None, :, None, None] \
+            .expand(xshape[0], xshape[2], xshape[3], 1) / xshape[-2]) - 0.5
+        ypos = (torch.arange(xshape[-1], device=z_sum.device)[None, None, :, None] \
+            .expand(xshape[0], xshape[2], xshape[3], 1) / xshape[-1]) - 0.5
+        z_expand = z_sum[:, None, None, :].expand(xshape[0], xshape[2], xshape[3], -1)
+        z_pos_expand = z_expand + z_pos
+        z = torch.cat([z_pos_expand, xpos, ypos], dim=-1)
+        xp = self.decode(z) # B, H, W, C
+        x = xp.permute(0, 3, 1, 2) # B, C, H, W
+        return x
         

@@ -1,7 +1,4 @@
-import torch
 import torch.nn as nn
-from torch.optim import Adam
-from lightning.pytorch import LightningModule
 
 from models.blocks.Sum_AE import Sum_AE
 

@@ -4,12 +4,19 @@ from torch.optim import Adam
 from lightning.pytorch import LightningModule
 
 from parameters.parameter import DefaultParameters
+import models.loss as losses
 
 class NetInterface(LightningModule):
     def __init__(self, param: DefaultParameters):
         """method used to define our model parameters"""
         super().__init__()
         self.param = param
+        
+        # find loss
+        if isinstance(param.crit,tuple):
+            self.param.crit = losses.loss_types[param.crit[0]](param.crit[1])
+        if isinstance(param.vcrit,tuple):
+            self.param.vcrit = losses.loss_types[param.vcrit[0]](param.vcrit[1])
 
     def training_step(self, batch, batch_idx):
         x = batch

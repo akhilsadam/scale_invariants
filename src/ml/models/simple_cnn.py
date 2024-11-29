@@ -1,9 +1,7 @@
-import torch
 import torch.nn as nn
-from torch.optim import Adam
-from lightning.pytorch import LightningModule
 
 from models.blocks.CNN_AE import CNN_AE
+from models.loss.EMD import L2_Kernel_EMD
 
 from parameters.parameter import DefaultParameters
 from models.interface import NetInterface
@@ -15,7 +13,7 @@ class Parameters(DefaultParameters): # default parameters for the model
         self.lr = 0.01
         self.it = 4000
         self.batch_size = 48
-        self.crit = nn.MSELoss()
+        self.crit = L2_Kernel_EMD(kernel_size=10)
         self.vcrit = nn.MSELoss() 
          
         self.cnn_channels = 20

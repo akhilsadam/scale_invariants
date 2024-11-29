@@ -1,37 +1,83 @@
+@font-face {
+    font-family: "Kiona";
+    src: url('Kiona-Regular.ttf') format('truetype');
+  }
+
+@font-face {
+    font-family: "Avenir";
+    src: url('AvenirNextLTPro-Regular.otf');
+  }
+  
 :root {
     --min-font-size: 14px;
     --med-font-size: 18px;
     --hdk-font-size: 22px;
     --uhd-font-size: 28px;
-    --kotoba: Aron Grotesque, Montserrat;
-    --kotoba2: Yuji Boku, Montserrat;
-    --code: 'Poppins', sans-serif;
+    --kotoba: 'Avenir', Aron Grotesque, Montserrat;
+    --kotoba2: monospace;
+    --kotoba3: 'Kiona', Montserrat;
+    --code: monospace, sans-serif;
 }
 
 h1 {
+    font-family: var(--kotoba3);
+    font-size: 3em;
+    color: var(--haiiro-ld);
+}
+
+h2 {
     font-family: var(--kotoba2);
-    font-size: 2em;
+    font-size: 1.5em;
+    color: var(--haiiro-ld);
+}
+
+h2 a {
+    color: var(--haiiro-ld);
+    text-decoration: none;
+}
+
+h3 {
+    color: var(--haiiro-ld);
+    font-family: var(--kotoba2);
+    font-size: 1em;
+    margin-left: 2em;
 }
 
 body, p{
     font-family: var(--kotoba);
-    font-size: var(--med-font-size);
-    background-color: var(--kokushoku);
-    color: var(--mashiro);
+    font-size: var(--min-font-size);
+    /* background-color: var(--dark-primary); */
+    /* color: var(--light-primary); */
 }
 
 li {
-    font-size: var(--med-font-size) !important;
+    font-size: var(--min-font-size) !important;
 }
 
 p{
     margin-left: 2em;
 }
 
-body{
+.title-toggle
+{
+    position: fixed;
+    right: 2em;
+}
+
+#content{
     width: 90%;
     margin-left: 5%;
 }
+
+video {
+    max-width: 45%;
+    height: auto;
+}
+
+details {
+    margin-left: 2em;
+}
+
 .huge {
     /* font-size: 80px; */
     font-size: max( min(10vh, 10vw), var(--uhd-font-size));
@@ -72,3 +118,61 @@ li {
     font-size: 1em !important;
     font-family: 'Comfortaa' !important;
 }
+
+.title-toggle {
+    align-content: center;
+    display: flex;
+  }
+  
+  .title-toggle div:last-child {
+    margin-left: auto;
+  }
+  
+  .toggle-switch {
+    position: relative;
+    width: 50px;
+  }
+  
+  label {
+    position: absolute;
+    width: 100%;
+    height: 25px;
+    background-color: var(--dark-primary);
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  
+  #toggle-input {
+    position: absolute;
+    display: none;
+  }
+  
+  .slider {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    transition: 0.3s;
+  }
+  
+  #toggle-input:checked ~ .slider {
+    background-color: var(--dark-primary);
+  }
+  
+  .slider::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 5px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: var(--light-primary-slider);
+    box-shadow: none;
+    transition: 0.3s;
+  }
+  
+  #toggle-input:checked ~ .slider::before {
+    transform: translateX(-22px);
+    box-shadow: inset 6px 0 0 0 var(--light-primary);
+  }
