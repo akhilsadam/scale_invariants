@@ -17,6 +17,8 @@
     --kotoba2: monospace;
     --kotoba3: 'Kiona', Montserrat;
     --code: monospace, sans-serif;
+    --label-display: flex;
+    transition-timing-function: ease-out;
 }
 
 h1 {
@@ -69,10 +71,6 @@ p{
     margin-left: 5%;
 }
 
-video {
-    max-width: 45%;
-    height: auto;
-}
 
 details {
     margin-left: 2em;
@@ -122,6 +120,7 @@ li {
 .title-toggle {
     align-content: center;
     display: flex;
+    flex-direction: column;
   }
   
   .title-toggle div:last-child {
@@ -131,6 +130,8 @@ li {
   .toggle-switch {
     position: relative;
     width: 50px;
+    height: 25px;
+    margin-top: 5px;
   }
   
   label {
@@ -142,11 +143,10 @@ li {
     cursor: pointer;
   }
   
-  #toggle-input {
+  #toggle-input, #toggle-input-2 {
     position: absolute;
     display: none;
   }
-  
   .slider {
     position: absolute;
     width: 100%;
@@ -157,6 +157,14 @@ li {
   
   #toggle-input:checked ~ .slider {
     background-color: var(--dark-primary);
+  }
+
+  #toggle-input-2:checked ~ .slider  {
+    /* content: "$u$"; */
+    background-color: transparent;
+  }
+  .ts2 label {
+    background-color: transparent;
   }
   
   .slider::before {
@@ -169,10 +177,73 @@ li {
     border-radius: 50%;
     background-color: var(--light-primary-slider);
     box-shadow: none;
-    transition: 0.3s;
+    transition: 0.1s;
   }
   
-  #toggle-input:checked ~ .slider::before {
+  #toggle-input:checked ~ .slider::before  {
     transform: translateX(-22px);
     box-shadow: inset 6px 0 0 0 var(--light-primary);
+  }
+
+  #toggle-input-2:checked ~ .slider::before  {
+    transform: translateX(-22px);
+    box-shadow: inset -2px 2px 0 0 var(--dark-primary);
+  }
+  .ts2 .slider::before{
+    top: 6px;
+    right: 8px;
+    width: 6px;
+    height: 6px;
+    background-color: transparent;
+    transition: none;
+  }
+
+.icon{
+    z-index: -2;
+    position: fixed;
+    transform: translate(1px,-1px);
+}
+
+  video{
+    max-width: 100%;
+  }
+
+  .vwrap {
+    display: inline-grid;
+    max-width: 45%;
+    height: auto;
+    grid-template-columns: auto auto;
+    gap: 0px;
+    grid-auto-rows: minmax(10px, auto);
+  }
+
+  .corner{
+    display: inline;
+  }
+  .x-label{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    width: 100%;
+  }
+  .y-label{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    height: 100%;
+  }
+  .x-label,.y-label{
+    font-size: 14px;
+    font: var(--kotoba2);
+    color: var(--haiiro-ld);
+    display: var(--label-display);
+  }
+  .x-label p{
+    margin: 0;
+    width: 33%;
+    text-align: center;
+  }
+  .y-label p{
+    margin: 0;
+    margin-right: 3px;
   }

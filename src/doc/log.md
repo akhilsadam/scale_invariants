@@ -1,4 +1,5 @@
 # Autoencoder Only
+All plots are individually normalized to max/min of ground-truth data.
 
 ## [0.0.55a->0.0.163a](## "2024-11-09")
 - Possibly had an incorrect dimension that slipped notice; so all results are invalid
@@ -122,4 +123,7 @@ With split (so possible data leaks); oddly worse!:
 <object id='plot' data-src="run/v-0.1.35a-0-AE-dev/1-KHI-Split_AE-EMD-sine/0/valid.mp4" title="Validation_Split_AE-0.1.35"></object>
 <object id='plot' data-src="run/v-0.1.35a-0-AE-dev/1-KHI-Split_AE-EMD-sine/0/infer.mp4" title="Inference_Split_AE-0.1.35"></object>
 
-Clearly everything but waves can be captured...
+Clearly everything but caustics can be captured...and this is just in the 120-dim vector space.
+(Split doesn't seem to help much, and optimization is worse. Further, the "averaged" basis may be incorrect.)
+
+Likely we need to learn a separate wave model to correct the ML model (or "close the ML model" in the sense of closure).

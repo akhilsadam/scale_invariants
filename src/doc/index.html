@@ -9,13 +9,24 @@
   <link rel="stylesheet" href="color.css">
   <link rel="stylesheet" href="font.css">
   <link rel="stylesheet" href="bars.css">
-
+  <script type="text/javascript"
+  src="https://www.maths.nottingham.ac.uk/plp/pmadw/LaTeXMathML.js">
+  </script>
 </head>
 <body>
     <div class="title-toggle">
         <div class="toggle-switch">
           <label
             ><input type="checkbox" id="toggle-input" /><span
+              class="slider"
+            ></span
+          ></label>
+        </div>
+        <div class="toggle-switch ts2">
+          <label
+            >
+            <img class="icon" src = "alt-text.webp" alt="Show Labels" height="25px" width="25px"/>
+            <input type="checkbox" id="toggle-input-2" /><span
               class="slider"
             ></span
           ></label>
@@ -36,9 +47,14 @@
     let chtml;
     document.querySelectorAll('#plot').forEach((plot) => {
         chtml = plot.innerHTML;
-        console.log(plot);
-        plot.innerHTML = `<video controls src=https://mseas.mit.edu/group/a1744874/ml_scope/scale_invariants/${plot.dataset.src} title=${plot.title} preload="auto"></video>`;
+        plot.innerHTML = `<div class="vwrap">`
+        + `<div class="corner"></div>`
+        + `<div class="x-label"><p>$\\hat{x}-x$</p><p>$\\hat{x}$</p><p>$x$</p></div>`
+        + `<div class="y-label"><p>$u$</p><p>$v$</p></div>`
+        + `<video controls src=https://mseas.mit.edu/group/a1744874/ml_scope/scale_invariants/${plot.dataset.src} title=${plot.title}></video>`
+        + `</div>`;
       });
+
 
   })
   .catch(error => {
