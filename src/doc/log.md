@@ -1,5 +1,5 @@
 # Autoencoder Only
-All plots are individually normalized to max/min of ground-truth data.
+All plots are individually normalized to max/min of ground-truth data. $u$, $v$ labels may be reversed but are consistent throughout.
 
 ## [0.0.55a->0.0.163a](## "2024-11-09")
 - Possibly had an incorrect dimension that slipped notice; so all results are invalid

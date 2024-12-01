@@ -131,7 +131,11 @@ li {
     position: relative;
     width: 50px;
     height: 25px;
-    margin-top: 5px;
+    margin-top: 2px;
+  }
+
+  .ts2 {
+    right: -21px;
   }
   
   label {

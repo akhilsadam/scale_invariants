@@ -45,13 +45,13 @@ system={
                 #     }
                 # } for act in ['sine']]
                 *[{
-                    'task_name': f'KHI-CNN_AE-EMD-{act}',
+                    'task_name': f'KHI-FP_CNN_AE-EMD-{act}',
                     'task_parameters': {}, # will scan over these if not empty
                     'task_type': 'runners.train',
                     'run_parameters': {
-                        'model': 'models.simple_cnn',
+                        'model': 'models.fixed_point_cnn',
                         'model_parameters': {
-                            'n_layers': 1,
+                            'n_layers': 3,
                             'batch_size': 24 // 2,  # rescale by ngpu to keep same batch size and save CPU bandwidth
                             'latent_channels': 120,
                             'cnn_channels': 60,
