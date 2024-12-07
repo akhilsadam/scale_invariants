@@ -2,6 +2,9 @@ import os
 import importlib
 import logging
 
+import torch
+torch.set_float32_matmul_precision('high') # can do medium as well
+
 from lightning.pytorch import Trainer, seed_everything
 from lightning.pytorch.loggers import WandbLogger
 from lightning.pytorch.callbacks import ModelCheckpoint
@@ -46,7 +49,7 @@ def run(config, py_logger):
     if run_p.get('load_from', False):
         model = model.Network.load_from_checkpoint(run_p['load_from'])
         
-        loaders, shapes = _loaders(config['data'], batch_size=model.param.batch_size,
+        loaders, shapes, _ = _loaders(config['data'], batch_size=model.param.batch_size,
                                **config['run_parameters'].get('loader_parameters', {}))
         
         py_logger.info(f'loaded model from {run_p["load_from"]}')
@@ -56,7 +59,7 @@ def run(config, py_logger):
         config['run_parameters']['model_parameters'].update(parameters.__dict__) # so now they are the same
         
         
-        loaders, shapes = _loaders(config['data'], batch_size=parameters.batch_size,
+        loaders, shapes, _ = _loaders(config['data'], batch_size=parameters.batch_size,
                                **config['run_parameters'].get('loader_parameters', {}))
         
         parameters.set_shapes(shapes)
@@ -92,3 +95,8 @@ def run(config, py_logger):
     
     np.savez(os.path.join(save_path, 'valid'), valid)
     np.savez(os.path.join(save_path, 'infer'), infer)
+    
+    # basic plot
+    from runners.basic_plot import mp4
+    mp4(os.path.join(save_path, 'valid.mp4'), valid)
+    mp4(os.path.join(save_path, 'infer.mp4'), infer)

@@ -53,7 +53,7 @@ def loaders(folder, **kwargs):
     
     _loaders = [DataLoader(data, **kwargs, shuffle=shuffle, pin_memory=True) for data, shuffle in zip(datasets, [True, False, False])]
     logger.info('dataloaders created')
-    return _loaders, [d.shape for d in datasets]
+    return _loaders, [d.shape for d in datasets], datasets
     
 if __name__ == '__main__':
     data = load_h5('data/MassBay/infer.h5')

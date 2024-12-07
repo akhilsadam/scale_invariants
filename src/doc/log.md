@@ -111,7 +111,7 @@ Below are with EMD loss @ kernel size=5, so not optimal.
 <object id='plot' data-src="run/v-0.1.31a-3-AE-dev/0-Split_AE-EMD-sine/0/valid.mp4" title="Validation_Split_AE-0.1.31"></object>
 <object id='plot' data-src="run/v-0.1.31a-3-AE-dev/0-Split_AE-EMD-sine/0/infer.mp4" title="Inference_Split_AE-0.1.31"></object>
 
-## [0.1.35a-KHI Dataset](## "2024-11-29")
+## [0.1.35a-KHI Dataset](## "2024-11-29 to 31")
 
 Without split (so no data leaks):
 
@@ -127,3 +127,21 @@ Clearly everything but caustics can be captured...and this is just in the 120-di
 (Split doesn't seem to help much, and optimization is worse. Further, the "averaged" basis may be incorrect.)
 
 Likely we need to learn a separate wave model to correct the ML model (or "close the ML model" in the sense of closure).
+
+## [0.1.38a-FP, just in case](## "2024-12-01")
+
+Just in case, switching out the intermediate compression layers for a 3x iterate of the same layer (like a small fixed point iteration).
+
+"1st-order" shocks / caustics are sharper (see 0:02), but not much else is improved.
+Training is also starting to take forever...(14+ hours for this run, @ 36k iterations).
+
+<object id='plot' data-src="run/v-0.1.38a-0-AE-dev/0-KHI-FP_CNN_AE-EMD-sine/0/valid.mp4" title="Validation_Split_AE-0.1.38"></object>
+<object id='plot' data-src="run/v-0.1.38a-0-AE-dev/0-KHI-FP_CNN_AE-EMD-sine/0/infer.mp4" title="Inference_Split_AE-0.1.38"></object>
+
+
+## [0.1.42 to 47](## "2024-12-02 to 05")
+
+Information loss on KHI (with and without):
+
+<object id='plot' data-src="run/v-0.1.47a-2-AE-dev/0-KHI-FP-EMD-sine-info/0/valid.mp4" title="Validation_Fixed Point KHI_with Info-0.1.47"></object>
+<object id='plot' data-src="run/v-0.1.46a-1-AE-dev/0-KHI-FP-EMD-sine-no_info/0/valid.mp4" title="Validation_Fixed Point KHI_without Info-0.1.47"></object>

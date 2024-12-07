@@ -4,11 +4,11 @@ system={
         {
             'action_name': 'AE-dev',
             'no_compute': False,
-            'strict_version_checks': True,
+            'strict_version_checks': False,
             'debug': False,
             'save_frequency': 100,
-            'ngpu': 2,
-            'data': "data/KHI/",
+            'ngpu': 1,
+            'data': "data/MassBay/",
             'tasks':
             [
             # *[{
@@ -44,25 +44,49 @@ system={
                 #         'loader_parameters': {'num_workers': 32},
                 #     }
                 # } for act in ['sine']]
-                *[{
-                    'task_name': f'KHI-FP_CNN_AE-EMD-{act}',
-                    'task_parameters': {}, # will scan over these if not empty
-                    'task_type': 'runners.train',
-                    'run_parameters': {
-                        'model': 'models.fixed_point_cnn',
-                        'model_parameters': {
-                            'n_layers': 3,
-                            'batch_size': 24 // 2,  # rescale by ngpu to keep same batch size and save CPU bandwidth
-                            'latent_channels': 120,
-                            'cnn_channels': 60,
-                            'act': act,
-                            'crit': ('L2_Kernel_EMD', {'kernel_size': 10}),
-                            'lr': 5e-4,
-                            'it': 36000,
-                        },
-                        'loader_parameters': {'num_workers': 16},
-                    }
-                } for act in ['sine']],
+                
+                #####
+                # *[{
+                #     'task_name': f'MB-FP-EMD-sine-{"info" if info else "no_info"}',
+                #     'task_parameters': {}, # will scan over these if not empty
+                #     'task_type': 'runners.train',
+                #     'run_parameters': {
+                #         'model': 'models.fixed_point_cnn',
+                #         'model_parameters': {
+                #             'n_layers': 3,
+                #             'batch_size': 6 // 2,  # rescale by ngpu to keep same batch size and save CPU bandwidth
+                #             'latent_channels': 240,
+                #             'cnn_channels': 120,
+                #             'act': 'sine',
+                #             'train_w_entropy': info,
+                #             'crit': ('L2_Kernel_EMD', {'kernel_size': 10}),
+                #             'lr': 25e-5,
+                #             'it': 36000,
+                #         },
+                #         'loader_parameters': {'num_workers': 16},
+                #     }
+                # } for info in [True]],
+                #######
+                # *[{
+                #     'task_name': f'KHI-FP-EMD-sine-{"info" if info else "no_info"}',
+                #     'task_parameters': {}, # will scan over these if not empty
+                #     'task_type': 'runners.train',
+                #     'run_parameters': {
+                #         'model': 'models.fixed_point_cnn',
+                #         'model_parameters': {
+                #             'n_layers': 3,
+                #             'batch_size': 12 // 2,  # rescale by ngpu to keep same batch size and save CPU bandwidth
+                #             'latent_channels': 240,
+                #             'cnn_channels': 120,
+                #             'act': 'sine',
+                #             'train_w_entropy': info,
+                #             'crit': ('L2_Kernel_EMD', {'kernel_size': 10}),
+                #             'lr': 5e-4,
+                #             'it': 36000,
+                #         },
+                #         'loader_parameters': {'num_workers': 16},
+                #     }
+                # } for info in [False]],
                 # *[{
                 #     'task_name': f'KHI-Split_AE-EMD-{act}',
                 #     'task_parameters': {}, # will scan over these if not empty
@@ -111,6 +135,18 @@ system={
                 #         'loader_parameters': {'num_workers': 16},
                 #     }
                 # } for act in ['relu']]
+                *[{
+                    'task_name': f'InfoAbl-KHI-LatVis-{i}',
+                    'task_parameters': {}, # will scan over these if not empty
+                    'task_type': 'runners.latent_vis',
+                    'run_parameters': {
+                        'model': 'models.fixed_point_cnn',
+                        'load_from': 
+                            ['run/v-0.1.46a-1-AE-dev/0-KHI-FP-EMD-sine-no_info/0/ckpt/epoch=1199-step=36000.ckpt',
+                            'run/v-0.1.47a-2-AE-dev/0-KHI-FP-EMD-sine-info/0/ckpt/epoch=1199-step=36000.ckpt'][i],
+                        'loader_parameters': {'num_workers': 16},
+                    }
+                } for i in range(1)]
             ]
         },
      ]

@@ -2,7 +2,10 @@ import sys, os
 import importlib
 import logging
 
+import utilities.set_gpu
+
 args = sys.argv[1:]
+os.system('echo $CUDA_VISIBLE_DEVICES')
 # action, parameters, logfile
 
 ## logging

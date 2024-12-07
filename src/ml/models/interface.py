@@ -42,3 +42,18 @@ class NetInterface(LightningModule):
     def configure_optimizers(self):
         """defines model optimizer"""
         return Adam(self.parameters(), lr=self.param.lr)
+    
+    def compressor(self, x):
+        return self.model.compressor(x)
+    
+    def decompressor(self, x):
+        return self.model.decompressor(x)
+    
+    def latent_vectors(self, batch, batch_idx, dataloader_idx=0):
+        x = batch
+        z = self.compressor(x)
+        return z
+    
+    def reco_vectors(self, batch, batch_idx, dataloader_idx=0):
+        x = batch
+        return self(x)

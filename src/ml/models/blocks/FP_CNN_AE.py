@@ -6,6 +6,8 @@ from models.layers.sum_compressor import Sum_Compressor
 from models.layers.linear_channel_compressor import Linear_Channel_Compressor
 from models.layers.CNN import CNN
 
+from models.loss.wavefunction_pdf import *
+
 
 class FP_CNN_AE(nn.Module):
     def __init__(self, in_channels, cnn_chan, latent_channels, kernel_size, n_repeat, act):
@@ -51,6 +53,8 @@ class FP_CNN_AE(nn.Module):
         self.n_layers = n_layers
         
         self.n_repeat = n_repeat
+        self.ci = nn.ParameterList([nn.Parameter(torch.tensor(0.001)) for _ in range(n_repeat)])
+        self.di = nn.ParameterList([nn.Parameter(torch.tensor(0.001)) for _ in range(n_repeat)])
         
     def intermediate_compressor(self, x, i):
         cnn_code = self.fwd_cnns[i](x)
@@ -67,9 +71,9 @@ class FP_CNN_AE(nn.Module):
         return z
     
     def compress_fp(self, x):
-        for i in self.n_repeat:
+        for i in range(self.n_repeat):
             z = self.compress_residual(x)
-            x = x - z
+            x = x - self.ci[i] * z
         return x
     
     def compressor(self, x):
@@ -93,9 +97,9 @@ class FP_CNN_AE(nn.Module):
         return z
     
     def decompress_fp(self, x):
-        for i in self.n_repeat:
+        for i in range(self.n_repeat):
             z = self.decompress_residual(x)
-            x = x - z
+            x = x - self.di[i] * z
         return x
     
     def decompressor(self, y, _lshape):
@@ -107,5 +111,9 @@ class FP_CNN_AE(nn.Module):
         
     def forward(self, x):
         y = self.compressor(x)
+        
+        le = latent_entropy(y)
+        args = {'latent_entropy': le}
+
         x_hat = self.decompressor(y, x.shape)
-        return x_hat
+        return x_hat, args
