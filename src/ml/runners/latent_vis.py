@@ -225,10 +225,10 @@ def run(config, py_logger):
         ),
     ]
     latent_model = latent_net.Network(latent_net.Parameters().update(**lparams))
-    # wandb_logger = WandbLogger(name=f'{fname}-latent', project=config['project_name'], version=fname, config=lparams)
+    wandb_logger = WandbLogger(name=f'{fname}-latent', project=config['project_name'], version=fname, config=lparams)
     
-    # trainer = Trainer(logger=wandb_logger, max_epochs=lparams['epochs'], callbacks=callbacks, accelerator="gpu", devices=1)
-    # trainer.fit(latent_model, latent_loaders[0], latent_loaders[1])    
+    trainer = Trainer(logger=wandb_logger, max_epochs=lparams['epochs'], callbacks=callbacks, accelerator="gpu", devices=1)
+    trainer.fit(latent_model, latent_loaders[0], latent_loaders[1])    
     
     latent_model.eval()
     def compute2(model, function):
