@@ -12,7 +12,7 @@ class Parameters(DefaultParameters): # default parameters for the model
     def __init__(self):
         super().__init__()
         self.train = False
-        self.lr = 0.01
+        self.lr = 0.006
         self.it = 4000
         self.batch_size = 48
         self.crit = nn.MSELoss()
@@ -43,15 +43,15 @@ class Network(NetInterface, LightningModule):
         # constraint = nn.functional.relu(1.0 - torch.abs(z)).mean()
         
         #instead, VAE constraint on z
-        var = torch.mean(z**2,dim=1) - torch.mean(z,dim=1)**2
-        constraint = torch.mean(torch.abs(var - 1.0))
-        self.log("constraint", constraint)
+        # var = torch.mean(z**2,dim=1) - torch.mean(z,dim=1)**2
+        # constraint = torch.mean(torch.abs(var - 1.0))
+        # self.log("constraint", constraint)
         
         # Log loss and metric
-        self.log("latent_train_loss", loss + 1e-5 * constraint)
+        # self.log("latent_train_loss", loss + 1e-5 * constraint)
         self.log("latent_only_train_loss", loss)
-        return loss + constraint
+        return loss #+ constraint
     
-    def configure_optimizers(self):
-        """defines model optimizer"""
-        return Adam(self.parameters(), lr=self.param.lr, weight_decay = 1e-8)
+    # def configure_optimizers(self):
+    #     """defines model optimizer"""
+    #     return Adam(self.parameters(), lr=self.param.lr, weight_decay = 1e-8)

@@ -12,38 +12,53 @@ class FCN_AE(nn.Module):
         self.in_channels = in_channels
         self.latent_channels = latent_channels
         
-        act = torch.nn.LeakyReLU #_act.act['add_sine']
-
+        act = torch.nn.ReLU #_act.act['add_sine']
+        
         self.encode = nn.Sequential(
-            nn.Linear(in_channels, 512),
+            nn.Linear(in_channels, 1024),
             act(),
-            nn.Linear(512, 256),
+            nn.Linear(1024, 512),
             act(),
-            nn.Linear(256, 128),
-            act(),
-            nn.Linear(128, 64),
-            act(),
-            nn.Linear(64, 32),
-            act(),
-            nn.Linear(32, 16),
-            act(),
-            nn.Linear(16, latent_channels)
+            nn.Linear(512, latent_channels),
         )
         self.decode = nn.Sequential(
-            nn.Linear(latent_channels, 16),
+            nn.Linear(latent_channels, 512),
             act(),
-            nn.Linear(16, 32),
+            nn.Linear(512, 1024),
             act(),
-            nn.Linear(32, 64),
-            act(),
-            nn.Linear(64, 128),
-            act(),
-            nn.Linear(128, 256),
-            act(),
-            nn.Linear(256, 512),
-            act(),
-            nn.Linear(512, in_channels)
+            nn.Linear(1024, in_channels)
         )
+
+        # self.encode = nn.Sequential(
+        #     nn.Linear(in_channels, 512),
+        #     act(),
+        #     nn.Linear(512, 256),
+        #     act(),
+        #     nn.Linear(256, 128),
+        #     act(),
+        #     nn.Linear(128, 64),
+        #     act(),
+        #     nn.Linear(64, 32),
+        #     act(),
+        #     nn.Linear(32, 16),
+        #     act(),
+        #     nn.Linear(16, latent_channels)
+        # )
+        # self.decode = nn.Sequential(
+        #     nn.Linear(latent_channels, 16),
+        #     act(),
+        #     nn.Linear(16, 32),
+        #     act(),
+        #     nn.Linear(32, 64),
+        #     act(),
+        #     nn.Linear(64, 128),
+        #     act(),
+        #     nn.Linear(128, 256),
+        #     act(),
+        #     nn.Linear(256, 512),
+        #     act(),
+        #     nn.Linear(512, in_channels)
+        # )
     
     def compressor(self, x):
         return self.encode(x)

@@ -66,7 +66,7 @@
     filter: invert(0.0);
 }
 .dark-link {
-    filter: hue-rotate(138deg) invert(1);
+    filter: hue-rotate(-15deg) invert(1);
 }
 
 video::-webkit-media-controls-panel{

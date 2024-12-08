@@ -20,3 +20,5 @@ jupyter-bokeh
 # opencv-python
 ffmpeg-python
 jpcm
+# mpld3
+plotly

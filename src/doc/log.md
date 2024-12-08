@@ -86,8 +86,9 @@ As this is toy data, we know that even if there is a scale relation, this model 
 
 **Note**: FPC was retried with EMD, and that obviously doesn't work since the data is already low-resolution and downsampled.
 
+High error may be due to training from the initial (simulation start) frames.... sharper training data did not help, and a larger latent space failed to converge.
+
 <object id='plot' data-src="run/v-0.1.24a-0-FPC-AE-dev/0-FPC-CNNAE-dev-sine/0/valid.mp4" title="Validation_CNN_AE-0.1.24"></object>
-<object id='plot' data-src="run/v-0.1.24a-0-FPC-AE-dev/0-FPC-CNNAE-dev-sine/0/infer.mp4" title="Inference_CNN_AE-0.1.24"></object>
 
 ## [0.1.26a-8-EMD](## "2024-11-27")
 Testing a earth-mover-like loss (min L2 in position and value) to prove that the model itself is insufficient.

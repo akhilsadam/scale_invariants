@@ -12,6 +12,8 @@ from lightning.pytorch.callbacks import ModelCheckpoint
 from pytorch_lightning.utilities import rank_zero_only
 from torch.utils.data import DataLoader
 
+from einops import rearrange
+
 import numpy as np
 import wandb
 
@@ -71,13 +73,16 @@ def intrinsic(x, tag, label):
     return (ud, sd), {
             
      f'intrinsic_{tag}' : 
-         wandb.plot.line_series(
-                    xs=bin_centers.cpu().numpy().tolist(),
-                    ys=[cdf.cpu().numpy().tolist(),f_val.cpu().numpy().tolist()],
-                    keys=[f"{label}_{tag}", f"{label}_{tag}_fit_d_{ud.item():.2f}"],
-                    title=f"Intrinsic Dimensionality - {tag}",
-                    xname="r2 / r1",
-            )
+         [
+             wandb.plot.line_series,
+            {
+                        'xs':[bin_centers.cpu().numpy().tolist(),bin_centers.cpu().numpy().tolist()],
+                        'ys':[cdf.cpu().numpy().tolist(),f_val.cpu().numpy().tolist()],
+                        'keys':[f"{label}_{tag}", f"{label}_{tag}_fit_d_{ud.item():.2f}"],
+                        'title':f"Intrinsic Dimensionality - {tag}",
+                        'xname':"r2 / r1",
+            }
+         ]
     }
      
 def run(config, py_logger):
@@ -111,8 +116,9 @@ def run(config, py_logger):
             batch_size = config['run_parameters']['model_parameters'].get('batch_size', 1)
         except:
             batch_size = 1        
-        loaders, shapes, datasets = _loaders(config['data'], batch_size=batch_size,
-                               **config['run_parameters'].get('loader_parameters', {}))
+            
+        l_kwargs = {'batch_size':batch_size,**config['run_parameters'].get('loader_parameters', {})}
+        loaders, shapes, datasets = _loaders(config['data'], **l_kwargs)
         
         with tester.init_module(empty_init=True):
             configfile = os.path.join(os.path.dirname(run_p['load_from']),'../','system_parameters.py')
@@ -146,10 +152,32 @@ def run(config, py_logger):
     
     def for_all(x, function):
         outs = []
+        argsall = []
         for i, data in enumerate(x):
             y,args = function(data, labels[i])
-            run.log(args)
             outs.append(y)
+            argsall.append(args)
+        
+        for k in argsall[0].keys():
+            func = argsall[0][k][0] # function
+            fagl = []
+            
+            for i, carg in enumerate(argsall):
+                if k not in carg:
+                    continue
+                fargs = carg[k][1]
+                fagl.append(fargs) # list of function args in various dicts
+               
+            p = fagl[0] 
+            for i in fagl[0].keys():
+                if isinstance(fagl[0][i],list):
+                    qi = []
+                    for a in fagl:
+                        qi.extend(a[i])
+                    p[i] = qi
+                
+            run.log({k: func(**p)})
+        
         return outs
     
     def save(name, data):
@@ -184,12 +212,12 @@ def run(config, py_logger):
     
     py_logger.info('identifying manifold...by training FCN autoencoder')
     # train FCN autoencoder on latent vectors
-    intrinsic_dim = 2*int(max([d[0].item() for d in latent_dims]) + 1.0)
+    intrinsic_dim = int(max([d[0].item() for d in latent_dims]) + 1.0)
     py_logger.info(f'using intrinsic_dim: {intrinsic_dim}')
     
     from models import latent_net
-    lparams = {'in_dim': latents[0].shape[1], 'intrinsic_dim': intrinsic_dim, 'lr': 1e-4, 'epochs': 100, 'batch_size': 48}
-    latent_loaders = [DataLoader(data, shuffle=shuffle, pin_memory=True) for data, shuffle in zip(latents, [True, False, False])]
+    lparams = {'in_dim': latents[0].shape[1], 'intrinsic_dim': intrinsic_dim, 'lr': 1e-3, 'epochs': 60, 'batch_size': 8}
+    latent_loaders = [DataLoader(data, shuffle=shuffle, pin_memory=True, **l_kwargs) for data, shuffle in zip(latents, [True, False, False])]
     callbacks = [
         ModelCheckpoint(
             dirpath=os.path.join(save_path,"ckpt/"),
@@ -197,10 +225,10 @@ def run(config, py_logger):
         ),
     ]
     latent_model = latent_net.Network(latent_net.Parameters().update(**lparams))
-    wandb_logger = WandbLogger(name=f'{fname}-latent', project=config['project_name'], version=fname, config=lparams)
+    # wandb_logger = WandbLogger(name=f'{fname}-latent', project=config['project_name'], version=fname, config=lparams)
     
-    trainer = Trainer(logger=wandb_logger, max_epochs=lparams['epochs'], callbacks=callbacks, accelerator="gpu", devices=1)
-    trainer.fit(latent_model, latent_loaders[0], latent_loaders[1])    
+    # trainer = Trainer(logger=wandb_logger, max_epochs=lparams['epochs'], callbacks=callbacks, accelerator="gpu", devices=1)
+    # trainer.fit(latent_model, latent_loaders[0], latent_loaders[1])    
     
     latent_model.eval()
     def compute2(model, function):
@@ -209,25 +237,86 @@ def run(config, py_logger):
         return [torch.concatenate(vs, dim=0) for vs in outs]
     
     py_logger.info('computing neighbors of centroid...')
-    latent2 = compute(latent_model, latent_model.latent_vectors)
-    centroids = [l2[0].mean(dim=0,keepdim=True) for l2 in latent2] # assume vectorspace here...
+    latent2 = compute2(latent_model, latent_model.latent_vectors)
+    centroids = [l2.mean(dim=0,keepdim=True) for l2 in latent2] # assume vectorspace here...
+    ranges = [torch.maximum(torch.amax(l2-c, dim=0, keepdim=True), torch.amax(c-l2, dim=0, keepdim=True)) for l2,c in zip(latent2,centroids)]
+    print(centroids, ranges)
+    print(centroids[0].shape, latent2[0].shape)
     
-    def scan(c, k=2):
+    model.cuda()
+    latent_model.cuda()
+    
+    py_logger.info('computing neighbor scan...')
+    def scan(c, r, shp, k=2):
         all_vs = []
         for v in range(c.shape[1]):
             vs = []
             for i in range(-k, k+1):
                 ci = c.detach().clone()
-                ci[v] += i * (0.5 / k)
-                lv = latent_model.decompressor(ci) 
-                im = model.decompressor(lv) # B, C, H, W
-                vs.append(im[0]) # C, H, W
-                vs = torch.stack(vs, dim=0)
-            all_vs.append(vs)
+                shift = i # * (r[:,v] / k)
+                ci[:,v] = ci[:,v] + shift 
+                lv = latent_model.decompressor(ci.cuda()).cuda()
+                # print('lv', lv.shape)
+                # print('ci', ci.shape)
+                print('shift', shift / ci[:,v])
+                im = model.decompressor(lv, (1, *shp[1:])) # B, C, H, W
+                vs.append(im[0].detach().cpu()) # C, H, W
+                
+                del lv, im, ci
+                torch.cuda.empty_cache()
+                
+            all_vs.append(torch.stack(vs, dim=0))
+            # os.system('nvidia-smi')
         return torch.stack(all_vs, dim=0) # v, k, C, H, W
     
-    scans = [scan(c) for c in centroids]
+    scans = [scan(c,r,shp) for c,r,shp in zip(centroids, ranges, shapes)]
     save('scans', scans) 
+    
+    from runners.scan_plot import scan_plot
+    scan_plot(path=save_path, name='latent_space', labels=labels, data=scans)
+    
+    del scans
+    torch.cuda.empty_cache()
+    
+    ### switch to resolution scans
+    n_levels = 7
+    py_logger.info('computing resolution scan data...')
+    
+    def down(x):
+        # downsample and upsample 
+        dsize = (x.shape[-2] // 2, x.shape[-1] // 2)
+        return torch.nn.functional.interpolate(x, size=dsize, mode='bilinear', align_corners=False)
+    
+    def up(x, size): 
+        return torch.nn.functional.interpolate(x, size=size[-2:], mode='bilinear', align_corners=False)
+    
+    res_datasets = []
+    for d in datasets:
+        d0 = d
+        ds = [d0]
+        for j in range(1,n_levels):
+            d0 = down(d0)
+            upscaled = up(d0, d.shape)
+            assert upscaled.shape == d.shape, f'{upscaled.shape} != {d.shape}'
+            ds.append(upscaled)
+        res_a = torch.stack(ds, dim=1) # L, B, C, H, W
+        res_a = rearrange(res_a, 'b l c h w -> (b l) c h w')
+        res_datasets.append(res_a) # fine to coarse
+    
+    py_logger.info('computing (resolution) latent vectors...')
+    loaders3 = [DataLoader(data, shuffle=shuffle, pin_memory=True, **l_kwargs) for data, shuffle in zip(res_datasets, [True, False, False])]
+    def res_latent():
+        model.predict_step = model.latent_vectors
+        outs = tester.predict(model, dataloaders=loaders3)
+        outs = [torch.concatenate(vs, dim=0) for vs in outs]
+        # now put through latent model
+        outs2 = [latent_model.latent_vectors(o.cuda(), 0, 0) for o in outs]
+        return [rearrange(vs, '(b l) u -> b l u', l=n_levels).detach().cpu() for vs in outs2]
+    res_latents = res_latent()
+    save('res_latents', res_latents)
+    
+    from runners.seq_plot import seq_plot
+    [seq_plot(path=save_path, label=labels[i], res_lat=res_latents[i]) for i in range(3)]
     
     # # cat step, dangerous
     # valid = np.concatenate(valid, axis=0)

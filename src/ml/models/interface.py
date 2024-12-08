@@ -46,8 +46,8 @@ class NetInterface(LightningModule):
     def compressor(self, x):
         return self.model.compressor(x)
     
-    def decompressor(self, x):
-        return self.model.decompressor(x)
+    def decompressor(self, x, *args, **kwargs):
+        return self.model.decompressor(x, *args, **kwargs)
     
     def latent_vectors(self, batch, batch_idx, dataloader_idx=0):
         x = batch
