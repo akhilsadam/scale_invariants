@@ -146,3 +146,6 @@ Information loss on KHI (with and without):
 
 <object id='plot' data-src="run/v-0.1.47a-2-AE-dev/0-KHI-FP-EMD-sine-info/0/valid.mp4" title="Validation_Fixed Point KHI_with Info-0.1.47"></object>
 <object id='plot' data-src="run/v-0.1.46a-1-AE-dev/0-KHI-FP-EMD-sine-no_info/0/valid.mp4" title="Validation_Fixed Point KHI_without Info-0.1.47"></object>
+
+
+note: larger latent space on MassBay completely failed to train for both Fixed Point and regular AE.

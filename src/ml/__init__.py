@@ -2,10 +2,9 @@ import sys, os
 import importlib
 import logging
 
-import utilities.set_gpu
+from utilities.set_gpu import set_gpu
 
 args = sys.argv[1:]
-os.system('echo $CUDA_VISIBLE_DEVICES')
 # action, parameters, logfile
 
 ## logging
@@ -28,6 +27,9 @@ def run():
         rootLogger.info(sys.argv)
         work = importlib.import_module(args[0])
         config = importlib.import_module(args[1]).config
+        
+        set_gpu(int(config['ngpu']))
+        os.system('echo $CUDA_VISIBLE_DEVICES')
         
         if config['debug']:
             rootLogger.setLevel(logging.DEBUG)

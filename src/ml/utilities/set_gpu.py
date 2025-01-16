@@ -18,11 +18,16 @@ def gpu_memory_usage():
     return aid
 
 # get a gpu in 0-4 and a gpu in 5-9
+def set_gpu(ngpu):
 
-aid = gpu_memory_usage()
-g1 = [x for x in aid if x < 5]
-g2 = [x for x in aid if x >= 5]
-print(g1, g2)
-assert len(g1) > 0 and len(g2) > 0 , "No paired across system GPUs available"
-
-os.environ['CUDA_VISIBLE_DEVICES'] = f"{g1[0]},{g2[0]}"
+    aid = gpu_memory_usage()
+    g1 = [x for x in aid if x < 5]
+    g2 = [x for x in aid if x >= 5]
+    print(g1, g2)
+    if ngpu == 1:
+        g1.extend(g2)
+        assert len(g1) > 0, "No GPU available"
+        os.environ['CUDA_VISIBLE_DEVICES'] = f"{g1[0]}"
+    else:
+        assert len(g1) > 0 and len(g2) > 0 , "No paired across system GPUs available"
+        os.environ['CUDA_VISIBLE_DEVICES'] = f"{g1[0]},{g2[0]}"
